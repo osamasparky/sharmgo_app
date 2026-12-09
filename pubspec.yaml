@@ -1,5 +1,5 @@
 name: modeef
-description: "Modeef — Luxury Saudi Heritage & Tourism Experience Platform"
+description: "Sharm GO — trips, stays, boats and events in Sharm El Sheikh"
 publish_to: 'none'
 
 version: 1.0.11+13
@@ -37,11 +37,19 @@ dependencies:
   moyasar: ^3.0.5
   uuid: ^4.6.0
   upgrader: 13.8.0
+  qr_flutter: ^4.1.0
+  add_2_calendar: ^3.1.1
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
+  image_picker: ^1.2.4
+  mobile_scanner: ^7.5.0
+  video_player: ^2.14.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
@@ -49,3 +57,13 @@ flutter:
   assets:
     - assets/icons/
     - assets/images/
+    - assets/brand/
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  remove_alpha_ios: true
+  image_path: "assets/brand/sharmgo-icon-1024-on-white.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/brand/sharmgo-adaptive-fg.png"
+  min_sdk_android: 21

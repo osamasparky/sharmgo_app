@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Sharm GO App — الرئيسية</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#00338D}
+*{box-sizing:border-box}
+h1,h2,h3{font-family:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;margin:0;text-wrap:balance}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.img{position:relative;overflow:hidden;color:#fff}
+.img.sea{background:radial-gradient(120% 90% at 75% 0%,#5FE0E6 0%,#12A7B5 30%,#0B5E8C 70%,#0E1A44 100%)}
+.img.lagoon{background:linear-gradient(180deg,#BFEFF2 0%,#5FD3DB 40%,#0FA0B0 75%,#0B5E8C 100%)}
+.img.desert{background:linear-gradient(180deg,#FFD08A 0%,#F09A5B 38%,#C2566A 72%,#5B2A6E 100%)}
+.img.night{background:radial-gradient(90% 70% at 30% 10%,#6A3D9A 0%,#2B1D63 45%,#0E1A44 100%)}
+.img.dawn{background:linear-gradient(180deg,#2B1D63 0%,#8C4A8A 40%,#F09A5B 80%,#FFD08A 100%)}
+.img.fire{background:radial-gradient(70% 60% at 50% 80%,#F09A5B 0%,#8C3B5E 45%,#1A1240 100%)}
+.img.room{background:linear-gradient(135deg,#F7EFE4 0%,#E8D8C3 50%,#BFD9DE 100%)}
+.img.warm{background:linear-gradient(160deg,#FFE7C7 0%,#F5C8A0 45%,#D99A86 100%)}
+.img.stone{background:linear-gradient(160deg,#F3DDB8 0%,#D9AE7C 45%,#9C6A4A 100%)}
+.cap{position:absolute;bottom:10px;right:10px;font-size:10px;font-weight:600;background:rgba(14,26,68,.55);color:#fff;padding:3px 9px;border-radius:999px}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:0 20px 4px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.icon-btn{width:44px;height:44px;border-radius:999px;background:#F4F6FB;display:inline-flex;align-items:center;justify-content:center;color:#0E1A44;position:relative;text-decoration:none}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; min-height: 844px; position: relative; background: #FFFFFF; color: #0E1A44; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; padding-bottom: 110px">
+
+  <header style="padding: 56px 20px 0; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span class="img warm" style="width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0"></span>
+      <span style="display: flex; flex-direction: column"><span style="font-size: 13px; color: #4A5478">صباح الخير، [الاسم]</span><button type="button" style="border: 0; background: transparent; font: inherit; font-weight: 800; font-size: 16px; color: #0E1A44; padding: 0; text-align: start; display: inline-flex; align-items: center; gap: 4px; min-height: 26px">شرم الشيخ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></span>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <a href="AppCart.dc.html" class="icon-btn" aria-label="سلة الرحلة، فيها 2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"></path><path d="M6 6 5 3H2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg><span style="position: absolute; top: -2px; left: -2px; min-width: 18px; height: 18px; border-radius: 999px; background: #823A96; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #fff">2</span></a>
+      <a href="#" class="icon-btn" aria-label="الإشعارات"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="position: absolute; top: 10px; left: 11px; width: 8px; height: 8px; border-radius: 50%; background: #00AEBB"></span></a>
+    </div>
+  </header>
+
+  <section style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 14px">
+    <h1 style="font-size: 30px; font-weight: 900; line-height: 1.25">شرم كلها<br>في حجز واحد.</h1>
+    <a href="AppDiscover.dc.html" style="text-decoration: none; display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #E4E8F2; border-radius: 22px; padding: 10px 10px 10px 14px; box-shadow: 0 18px 40px -24px rgba(14,26,68,.45); color: #0E1A44">
+      <span style="width: 44px; height: 44px; border-radius: 16px; background: #823A96; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span>
+      <span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 16px">رايح فين النهارده؟</strong><span style="font-size: 13px; color: #4A5478">رحلة، فندق، مركب، فعالية…</span></span>
+      <span style="background: #F4F6FB; border-radius: 12px; padding: 6px 10px; font-size: 12px; font-weight: 700; white-space: nowrap">بكرة · 2</span>
+    </a>
+  </section>
+
+  <section aria-label="الخدمات" style="padding: 22px 20px 0">
+    <ul style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 8px">
+      <sc-for list="{{services}}" as="s" hint-placeholder-count="8">
+        <li><a href="{{s.href}}" style="text-decoration: none; color: #0E1A44; display: flex; flex-direction: column; align-items: center; gap: 7px">
+          <span style="width: 64px; height: 64px; border-radius: 22px; background: {{s.bg}}; display: inline-flex; align-items: center; justify-content: center; color: {{s.fg}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.d}}"></path></svg></span>
+          <span style="font-size: 12px; font-weight: 700; text-align: center">{{s.label}}</span>
+        </a></li>
+      </sc-for>
+    </ul>
+    <div style="display: flex; gap: 8px; margin-top: 16px; overflow-x: auto">
+      <a href="AppVisa.dc.html" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #E4E8F2; border-radius: 999px; min-height: 40px; padding: 0 14px; font-size: 13px; font-weight: 700; color: #0E1A44; white-space: nowrap">التأشيرات</a>
+      <a href="AppMuseums.dc.html" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #E4E8F2; border-radius: 999px; min-height: 40px; padding: 0 14px; font-size: 13px; font-weight: 700; color: #0E1A44; white-space: nowrap">المتاحف والمعالم</a>
+      <a href="AppShop.dc.html" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #E4E8F2; border-radius: 999px; min-height: 40px; padding: 0 14px; font-size: 13px; font-weight: 700; color: #0E1A44; white-space: nowrap">متجر الهدايا</a>
+    </div>
+  </section>
+
+  <section style="padding-top: 30px; display: flex; flex-direction: column; gap: 14px">
+    <div style="padding: 0 20px"><h2 style="font-size: 22px; font-weight: 900">النهارده مزاجك إيه؟</h2></div>
+    <div class="rail">
+      <sc-for list="{{moods}}" as="m" hint-placeholder-count="3">
+        <a href="AppTours.dc.html" class="img {{m.mood}}" style="flex: 0 0 236px; height: 290px; border-radius: {{m.radius}}; text-decoration: none; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; gap: 6px">
+          <span class="cap" style="top: 12px; bottom: auto">{{m.photo}}</span>
+          <strong style="font-family: Alexandria, sans-serif; font-weight: 900; font-size: 30px">{{m.title}}</strong>
+          <span style="font-size: 13px">{{m.sub}}</span>
+          <span style="align-self: flex-start; background: #FFFFFF; color: #0E1A44; font-weight: 700; font-size: 12px; padding: 6px 12px; border-radius: 999px; margin-top: 4px">[عدد] تجربة ←</span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="padding-top: 30px; display: flex; flex-direction: column; gap: 14px">
+    <div style="padding: 0 20px; display: flex; justify-content: space-between; align-items: baseline"><h2 style="font-size: 22px; font-weight: 900">متاح بكرة</h2><a href="AppTours.dc.html" style="font-size: 14px; font-weight: 700; text-decoration: none">الكل</a></div>
+    <div class="rail">
+      <sc-for list="{{tomorrow}}" as="t" hint-placeholder-count="3">
+        <a href="AppExperience.dc.html" style="flex: 0 0 250px; text-decoration: none; color: #0E1A44; display: flex; flex-direction: column; gap: 10px">
+          <div class="img {{t.mood}}" style="height: 190px; border-radius: 26px">
+            <span style="position: absolute; top: 12px; right: 12px; background: #FFFFFF; color: #0E1A44; font-weight: 700; font-size: 12px; padding: 5px 10px; border-radius: 999px">استلام [الساعة]</span>
+            <span aria-hidden="true" style="position: absolute; top: 10px; left: 10px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.9); display: flex; align-items: center; justify-content: center; color: #0E1A44"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></span>
+            <span class="cap">{{t.photo}}</span>
+          </div>
+          <h3 style="font-size: 17px; font-weight: 800; line-height: 1.4">{{t.title}}</h3>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: #4A5478"><span>{{t.meta}}</span><span>من <strong style="font-family: Alexandria, sans-serif; font-size: 16px; color: #0E1A44">[السعر]</strong></span></div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="padding: 30px 20px 0">
+    <a href="AppCart.dc.html" style="text-decoration: none; color: #0E1A44; display: flex; flex-direction: column; gap: 14px; background: #F3EAF6; border-radius: 28px 28px 28px 90px; padding: 22px">
+      <span style="font-size: 13px; font-weight: 700; color: #823A96">من الباب للباب</span>
+      <h2 style="font-size: 22px; font-weight: 900; line-height: 1.35">رحلتك كلها.. في سلة واحدة</h2>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap">
+        <span style="background: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700">طيران</span><span style="background: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700">تأشيرة</span><span style="background: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700">ترانسفير</span><span style="background: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700">إقامة</span><span style="background: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700">رحلات</span>
+      </div>
+      <span style="align-self: flex-start; background: #823A96; color: #FFFFFF; font-weight: 700; font-size: 15px; min-height: 48px; padding: 0 20px; display: inline-flex; align-items: center; border-radius: 999px">ابدأ سلة رحلتك</span>
+    </a>
+  </section>
+
+  <section style="padding: 30px 20px 0">
+    <a href="AppEventDetail.dc.html" class="img fire" style="text-decoration: none; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; height: 250px; border-radius: 28px; padding: 20px">
+      <span class="cap" style="top: 12px; bottom: auto">صورة: عرض التنورة</span>
+      <span style="align-self: flex-start; transform: rotate(-6deg); background: #823A96; color: #fff; font-family: Alexandria, sans-serif; font-weight: 900; font-size: 15px; padding: 3px 12px; border-radius: 10px">الليلة!</span>
+      <strong style="font-family: Alexandria, sans-serif; font-weight: 900; font-size: 22px; line-height: 1.3">عرض فلكلور وعشاء شرقي</strong>
+      <span style="font-size: 13px; color: #FFE7C7">[الساعة] · خليج نعمة · التذكرة من [السعر]</span>
+      <span style="align-self: flex-start; background: #00AEBB; color: #0E1A44; font-weight: 700; font-size: 14px; min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; border-radius: 999px; margin-top: 4px">احجز تذكرتك</span>
+    </a>
+  </section>
+
+  <section style="padding-top: 30px; display: flex; flex-direction: column; gap: 14px">
+    <div style="padding: 0 20px; display: flex; justify-content: space-between; align-items: baseline"><h2 style="font-size: 22px; font-weight: 900">مرشدين بيتكلموا لغتك</h2><a href="AppGuides.dc.html" style="font-size: 14px; font-weight: 700; text-decoration: none">الكل</a></div>
+    <div class="rail">
+      <sc-for list="{{guides}}" as="g" hint-placeholder-count="4">
+        <a href="AppGuideProfile.dc.html" style="flex: 0 0 132px; text-decoration: none; color: #0E1A44; display: flex; flex-direction: column; align-items: center; gap: 8px; border: 1px solid #E4E8F2; border-radius: 24px; padding: 14px 10px">
+          <span class="img {{g.mood}}" style="width: 72px; height: 72px; border-radius: 50%"></span>
+          <strong style="font-size: 14px">[اسم المرشد]</strong>
+          <span style="font-size: 12px; color: #4A5478">{{g.langs}}</span>
+          <span style="font-size: 12px; font-weight: 700; color: #00727C">مرخّص ✓</span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="padding: 30px 20px 0; display: flex; flex-direction: column; gap: 14px">
+    <h2 style="font-size: 22px; font-weight: 900">نومة على البحر</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+      <a href="AppHotels.dc.html" style="text-decoration: none; color: #0E1A44; display: flex; flex-direction: column; gap: 8px"><span class="img sea" style="height: 150px; border-radius: 24px 24px 24px 70px"></span><strong style="font-size: 15px">فنادق ومنتجعات</strong><span style="font-size: 12px; color: #4A5478">الليلة من [السعر]</span></a>
+      <a href="AppApartments.dc.html" style="text-decoration: none; color: #0E1A44; display: flex; flex-direction: column; gap: 8px"><span class="img room" style="height: 150px; border-radius: 24px"></span><strong style="font-size: 15px">شقق فندقية</strong><span style="font-size: 12px; color: #4A5478">الليلة من [السعر]</span></a>
+    </div>
+  </section>
+
+  <div style="position: absolute; bottom: 0; left: 0; right: 0"><dc-import name="AppTabBar" active="home" hint-size="390px,84px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2410}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = { purple: ['#F3EAF6', '#823A96'], teal: ['#E3F6F8', '#00727C'], navy: ['#E8EEF8', '#00338D'] };
+    const s = (label, tone, d, href) => ({ label, bg: P[tone][0], fg: P[tone][1], d, href: href || '#' });
+    return {
+      services: [
+        s('رحلات', 'teal', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z', 'AppTours.dc.html'),
+        s('فنادق', 'purple', 'M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6M7 12.5a1.5 1.5 0 1 0 0-.01', 'AppHotels.dc.html'),
+        s('شقق فندقية', 'navy', 'M4 21V5l8-3v19M12 21V9l8 3v9M8 8v.01M8 12v.01M8 16v.01M16 15v.01M2 21h20', 'AppApartments.dc.html'),
+        s('مراكب', 'teal', 'M12 3v11M12 4l6 9h-6M4 16h16l-2 4H6z', 'AppBoats.dc.html'),
+        s('طيران', 'navy', 'M10.5 21l1.5-1.5V14l7 3v-2l-7-5V4.5a1.5 1.5 0 0 0-3 0V10l-7 5v2l7-3v5.5z', 'AppFlights.dc.html'),
+        s('سيارات', 'purple', 'M3 13l2-6h14l2 6v4H3zM5 17v2M19 17v2M7 13.5v.01M17 13.5v.01', 'AppCars.dc.html'),
+        s('فعاليات', 'purple', 'M3 8h18v3a2 2 0 0 0 0 3v3H3v-3a2 2 0 0 0 0-3zM14 8v9', 'AppEvents.dc.html'),
+        s('مرشدين', 'teal', 'M5 21V4M5 4h11l-2 4 2 4H5', 'AppGuides.dc.html')
+      ],
+      moods: [
+        { title: 'البحر', sub: 'رحلات بحرية · غطس · يخوت', mood: 'sea', radius: '28px 28px 28px 110px', photo: 'صورة: سنوركل' },
+        { title: 'الصحرا', sub: 'سفاري · سانت كاترين · معالم', mood: 'desert', radius: '28px', photo: 'صورة: الغروب' },
+        { title: 'الليل', sub: 'فعاليات · سهرات · عشا', mood: 'night', radius: '110px 28px 28px 28px', photo: 'صورة: خليج نعمة' }
+      ],
+      tomorrow: [
+        { title: 'رحلة رأس محمد البحرية', meta: 'يوم كامل · غدا', mood: 'sea', photo: 'صورة: رأس محمد' },
+        { title: 'سفاري كوادبايك + عشا بدوي', meta: 'من العصر', mood: 'desert', photo: 'صورة: كوادبايك' },
+        { title: 'سنوركل جزيرة تيران', meta: 'نص يوم', mood: 'lagoon', photo: 'صورة: تيران' }
+      ],
+      guides: [
+        { langs: 'عربي · EN · RU', mood: 'warm' },
+        { langs: 'EN · IT · DE', mood: 'stone' },
+        { langs: 'عربي · EN', mood: 'dawn' },
+        { langs: 'RU · EN', mood: 'lagoon' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

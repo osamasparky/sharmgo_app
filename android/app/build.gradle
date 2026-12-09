@@ -46,6 +46,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Debug builds install next to any store build of the same app.
+            applicationIdSuffix = ".sharmgo.dev"
+        }
         release {
             signingConfig = signingConfigs.release
         }

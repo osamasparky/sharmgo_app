@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Sharm GO App — اختار المعاد</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#00338D}
+*{box-sizing:border-box}
+h1,h2,h3{font-family:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;margin:0;text-wrap:balance}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+.img{position:relative;overflow:hidden}
+.img.sea{background:radial-gradient(120% 90% at 75% 0%,#5FE0E6 0%,#12A7B5 30%,#0B5E8C 70%,#0E1A44 100%)}
+.step{width:44px;height:44px;border-radius:50%;border:1px solid #E4E8F2;background:#fff;font:inherit;font-size:20px;font-weight:700;color:#0E1A44;cursor:pointer}
+.field{display:flex;flex-direction:column;gap:3px;background:#F4F6FB;border-radius:16px;padding:10px 14px}
+.field span{font-size:12px;font-weight:600;color:#4A5478}
+.field input{border:0;background:transparent;font:inherit;font-size:15px;font-weight:600;color:#0E1A44;outline:none;padding:0;min-height:24px;width:100%}
+.icon-btn{width:44px;height:44px;border-radius:999px;background:#F4F6FB;display:inline-flex;align-items:center;justify-content:center;color:#0E1A44;text-decoration:none}
+.sec-title{font-size:18px;font-weight:900}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; min-height: 844px; position: relative; background: #FFFFFF; color: #0E1A44; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; padding-bottom: 120px">
+
+  <header style="padding: 56px 20px 0; display: flex; align-items: center; justify-content: space-between">
+    <a href="AppExperience.dc.html" class="icon-btn" aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+    <span style="display: flex; flex-direction: column; align-items: center"><h1 style="font-size: 20px; font-weight: 900">اختار المعاد</h1><span style="font-size: 12px; color: #4A5478">الخطوة 1 من 3 · بعدها السلة ثم الدفع</span></span>
+    <span style="width: 44px"></span>
+  </header>
+
+  <div style="padding: 18px 20px 0">
+    <div style="display: flex; gap: 12px; align-items: center; background: #F4F6FB; border-radius: 22px; padding: 10px">
+      <span class="img sea" style="width: 64px; height: 64px; border-radius: 16px; flex-shrink: 0"></span>
+      <span><strong style="font-size: 15px">رحلة رأس محمد البحرية</strong><br><span style="font-size: 12px; color: #4A5478">يوم كامل · استلام من الفندق</span></span>
+    </div>
+  </div>
+
+  <main style="padding: 22px 20px 0; display: flex; flex-direction: column; gap: 26px">
+    <fieldset style="display: flex; flex-direction: column; gap: 12px">
+      <legend class="sec-title" style="font-family: Alexandria, sans-serif; margin-bottom: 12px">اليوم</legend>
+      <div role="radiogroup" aria-label="اليوم" style="display: flex; gap: 8px; overflow-x: auto">
+        <sc-for list="{{days}}" as="d" hint-placeholder-count="6">
+          <sc-if value="{{d.on}}" hint-placeholder-val="{{ false }}"><button type="button" role="radio" aria-checked="true" style="flex: 0 0 62px; border: 2px solid #823A96; background: #F3EAF6; color: #823A96; border-radius: 18px; min-height: 80px; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-size: 12px; font-weight: 700">{{d.name}}</span><strong style="font-family: Alexandria, sans-serif; font-size: 20px">{{d.num}}</strong><span style="font-size: 10px">{{d.note}}</span></button></sc-if>
+          <sc-if value="{{d.off}}" hint-placeholder-val="{{ true }}"><button type="button" role="radio" aria-checked="false" onClick="{{d.pick}}" style="flex: 0 0 62px; border: 1px solid #E4E8F2; background: #FFFFFF; color: #0E1A44; border-radius: 18px; min-height: 80px; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer"><span style="font-size: 12px; color: #4A5478">{{d.name}}</span><strong style="font-family: Alexandria, sans-serif; font-size: 20px">{{d.num}}</strong><span style="font-size: 10px; color: #4A5478">{{d.note}}</span></button></sc-if>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button type="button" style="border: 2px solid #0E1A44; background: #0E1A44; color: #FFFFFF; border-radius: 999px; min-height: 42px; padding: 0 16px; font: inherit; font-weight: 700; font-size: 13px">استلام [الساعة]</button>
+        <button type="button" style="border: 1px solid #E4E8F2; background: #FFFFFF; color: #0E1A44; border-radius: 999px; min-height: 42px; padding: 0 16px; font: inherit; font-weight: 600; font-size: 13px">استلام [الساعة]</button>
+      </div>
+    </fieldset>
+
+    <fieldset style="display: flex; flex-direction: column; gap: 14px">
+      <legend class="sec-title" style="font-family: Alexandria, sans-serif; margin-bottom: 12px">الأفراد</legend>
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <span><strong>بالغين</strong><br><span style="font-size: 12px; color: #4A5478">[السعر] للفرد</span></span>
+        <span style="display: flex; align-items: center; gap: 12px"><button type="button" class="step" aria-label="قلّل البالغين" onClick="{{adDec}}">−</button><span aria-live="polite" style="min-width: 20px; text-align: center; font-weight: 800; font-size: 18px">{{adults}}</span><button type="button" class="step" aria-label="زوّد البالغين" onClick="{{adInc}}" style="border-color: #823A96; color: #823A96">+</button></span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <span><strong>أطفال (3–11)</strong><br><span style="font-size: 12px; color: #4A5478">[السعر] للطفل</span></span>
+        <span style="display: flex; align-items: center; gap: 12px"><button type="button" class="step" aria-label="قلّل الأطفال" onClick="{{chDec}}">−</button><span aria-live="polite" style="min-width: 20px; text-align: center; font-weight: 800; font-size: 18px">{{kids}}</span><button type="button" class="step" aria-label="زوّد الأطفال" onClick="{{chInc}}" style="border-color: #823A96; color: #823A96">+</button></span>
+      </div>
+      <label class="field"><span>فندقك (للاستلام)</span><input type="text" value="[اسم الفندق]"></label>
+    </fieldset>
+
+    <fieldset style="display: flex; flex-direction: column; gap: 10px">
+      <legend class="sec-title" style="font-family: Alexandria, sans-serif; margin-bottom: 12px">زوّد على رحلتك</legend>
+      <sc-for list="{{extras}}" as="e" hint-placeholder-count="3">
+        <label style="display: flex; align-items: center; gap: 12px; border: 1px solid #E4E8F2; border-radius: 18px; padding: 12px 14px; min-height: 56px">
+          <input type="checkbox" style="width: 20px; height: 20px; accent-color: #823A96">
+          <span style="flex: 1; font-weight: 600; font-size: 14px">{{e.label}}</span>
+          <span style="font-size: 13px; color: #4A5478">+ [السعر]</span>
+        </label>
+      </sc-for>
+    </fieldset>
+
+  </main>
+
+  <div style="position: absolute; bottom: 0; left: 0; right: 0; background: #FFFFFF; border-top: 1px solid #EEF1F7; padding: 12px 20px 28px; display: flex; align-items: center; gap: 14px; box-shadow: 0 -16px 30px -24px rgba(14,26,68,.5)">
+    <span style="flex: 1"><span style="font-size: 12px; color: #4A5478">{{adults}} بالغين · {{kids}} أطفال</span><br><strong style="font-family: Alexandria, sans-serif; font-weight: 900; font-size: 21px">[الإجمالي]</strong></span>
+    <a href="AppCart.dc.html" style="text-decoration: none; background: #823A96; color: #FFFFFF; font-weight: 700; font-size: 16px; min-height: 54px; padding: 0 22px; display: inline-flex; align-items: center; border-radius: 999px">ضيف لسلة رحلتك</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1010}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { day: 0, adults: 2, kids: 0 }; }
+  renderVals() {
+    const st = this.state;
+    const days = [['بكرة', '[1]', 'متاح'], ['الأربعاء', '[2]', 'متاح'], ['الخميس', '[3]', 'آخر 4'], ['الجمعة', '[4]', 'متاح'], ['السبت', '[5]', 'متاح'], ['الأحد', '[6]', 'متاح']];
+    return {
+      days: days.map(([name, num, note], i) => ({ name, num, note, on: i === st.day, off: i !== st.day, pick: () => this.setState({ day: i }) })),
+      adults: st.adults, kids: st.kids,
+      adInc: () => this.setState({ adults: Math.min(15, st.adults + 1) }),
+      adDec: () => this.setState({ adults: Math.max(1, st.adults - 1) }),
+      chInc: () => this.setState({ kids: Math.min(10, st.kids + 1) }),
+      chDec: () => this.setState({ kids: Math.max(0, st.kids - 1) }),
+      extras: [{ label: 'صور وفيديو تحت المية' }, { label: 'بدلة غطس' }, { label: 'ترانسفير من المطار' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

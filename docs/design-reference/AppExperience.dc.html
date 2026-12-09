@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Sharm GO App — تفاصيل الرحلة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#00338D}
+*{box-sizing:border-box}
+h1,h2,h3{font-family:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;margin:0;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+.img{position:relative;overflow:hidden;color:#fff}
+.img.sea{background:radial-gradient(120% 90% at 75% 0%,#5FE0E6 0%,#12A7B5 30%,#0B5E8C 70%,#0E1A44 100%)}
+.img.map{background-color:#E3F6F8;background-image:radial-gradient(circle at 1px 1px,rgba(0,51,141,.16) 1px,transparent 0);background-size:20px 20px;color:#0E1A44}
+.cap{position:absolute;font-size:10px;font-weight:600;background:rgba(14,26,68,.55);color:#fff;padding:3px 9px;border-radius:999px}
+.glass{width:44px;height:44px;border-radius:999px;background:rgba(255,255,255,.92);display:inline-flex;align-items:center;justify-content:center;color:#0E1A44;text-decoration:none;border:0}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; min-height: 844px; position: relative; background: #FFFFFF; color: #0E1A44; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; padding-bottom: 120px">
+
+  <div class="img sea" style="height: 420px; border-radius: 0 0 0 140px">
+    <span class="cap" style="bottom: 18px; right: 18px">فيديو: الشعاب في رأس محمد</span>
+    <span style="position: absolute; bottom: 18px; left: 150px; background: rgba(14,26,68,.55); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px" dir="ltr">1 / 12</span>
+    <div style="position: absolute; top: 54px; left: 16px; right: 16px; display: flex; justify-content: space-between">
+      <a href="AppTours.dc.html" class="glass" aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+      <span style="display: flex; gap: 8px">
+        <button type="button" class="glass" aria-label="مشاركة"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"></path></svg></button>
+        <button type="button" class="glass" aria-label="حفظ في المفضلة" aria-pressed="{{saved}}" onClick="{{toggleSave}}"><svg width="19" height="19" viewBox="0 0 24 24" fill="{{heartFill}}" stroke="{{heartStroke}}" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+      </span>
+    </div>
+  </div>
+
+  <main style="padding: 22px 20px 0; display: flex; flex-direction: column; gap: 26px">
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; gap: 6px"><span style="background: #F4F6FB; font-weight: 700; font-size: 12px; padding: 5px 10px; border-radius: 999px">رحلة بحرية</span><span style="background: #00AEBB; color: #0E1A44; font-weight: 700; font-size: 12px; padding: 5px 10px; border-radius: 999px">متاح بكرة</span></div>
+      <h1 style="font-size: 27px; font-weight: 900; line-height: 1.3">رحلة رأس محمد البحرية</h1>
+      <p style="font-size: 14px; color: #4A5478"><strong style="color: #0E1A44">★ [التقييم]</strong> · <a href="#">[عدد] تقييم</a> · [عدد] حجز الشهر ده</p>
+    </section>
+
+    <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+      <li style="background: #F4F6FB; border-radius: 18px; padding: 14px"><span style="font-size: 12px; color: #4A5478">المدة</span><br><strong style="font-size: 15px">يوم كامل · 8 ساعات</strong></li>
+      <li style="background: #F4F6FB; border-radius: 18px; padding: 14px"><span style="font-size: 12px; color: #4A5478">الاستلام</span><br><strong style="font-size: 15px">من فندقك [الساعة]</strong></li>
+      <li style="background: #F4F6FB; border-radius: 18px; padding: 14px"><span style="font-size: 12px; color: #4A5478">اللغات</span><br><strong style="font-size: 15px">عربي · EN · RU</strong></li>
+      <li style="background: #E3F6F8; border-radius: 18px; padding: 14px"><span style="font-size: 12px; color: #00727C">الإلغاء</span><br><strong style="font-size: 15px">مجاني قبل 24 ساعة</strong></li>
+    </ul>
+
+    <a href="#" style="text-decoration: none; color: #0E1A44; display: flex; align-items: center; gap: 12px; border: 1px solid #E4E8F2; border-radius: 22px; padding: 12px">
+      <span style="width: 48px; height: 48px; border-radius: 16px; background: #E3F6F8; color: #00727C; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
+      <span style="flex: 1"><strong style="font-size: 15px">[اسم المشغّل]</strong><br><span style="font-size: 12px; color: #4A5478">مشغّل مرخّص رقم [رقم الترخيص]</span></span>
+      <span style="font-size: 13px; font-weight: 700; color: #00338D">الملف ←</span>
+    </a>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="font-size: 21px; font-weight: 900">ليه الرحلة دي؟</h2>
+      <p style="font-size: 15px; line-height: 1.9; color: #2E3A63">[3 سطور عن التجربة: الشعاب، الألوان، الأسماك، ولمين مناسبة.]</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="font-size: 21px; font-weight: 900">يومك خطوة بخطوة</h2>
+      <ol style="display: flex; flex-direction: column">
+        <sc-for list="{{plan}}" as="s" hint-placeholder-count="4">
+          <li style="display: flex; gap: 14px">
+            <span style="display: flex; flex-direction: column; align-items: center"><span style="width: 18px; height: 18px; border-radius: 50%; background: {{s.color}}; border: 4px solid #FFFFFF; box-shadow: 0 0 0 1px {{s.color}}; flex-shrink: 0"></span><span style="width: 2px; flex: 1; background: #E4E8F2"></span></span>
+            <span style="padding-bottom: 18px"><span style="font-family: Alexandria, sans-serif; font-weight: 800; font-size: 12px; color: #4A5478">[الساعة]</span><br><strong style="font-size: 16px">{{s.title}}</strong><br><span style="font-size: 13px; color: #4A5478">{{s.text}}</span></span>
+          </li>
+        </sc-for>
+      </ol>
+    </section>
+
+    <section style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+      <div style="background: #E3F6F8; border-radius: 22px; padding: 16px"><h3 style="font-size: 16px; font-weight: 800; margin-bottom: 8px">متضمن</h3><ul style="display: flex; flex-direction: column; gap: 6px; font-size: 13px"><li>✓ الاستلام والتوصيل</li><li>✓ أدوات السنوركل</li><li>✓ الغدا والمشروبات</li><li>✓ مرشد</li></ul></div>
+      <div style="background: #F4F6FB; border-radius: 22px; padding: 16px"><h3 style="font-size: 16px; font-weight: 800; margin-bottom: 8px">مش متضمن</h3><ul style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #2E3A63"><li>– رسوم المحمية</li><li>– الصور تحت المية</li><li>– البدلة (اختياري)</li></ul></div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="font-size: 21px; font-weight: 900">نقطة التحرك</h2>
+      <div class="img map" style="height: 150px; border-radius: 22px; display: flex; align-items: flex-end; padding: 14px"><span style="background: #FFFFFF; border-radius: 14px; padding: 8px 12px; font-size: 13px; font-weight: 700; box-shadow: 0 8px 18px -10px rgba(14,26,68,.6)">مارينا [الاسم] — أو من فندقك</span></div>
+    </section>
+
+    <figure style="margin: 0; background: #0E1A44; color: #FFFFFF; border-radius: 24px 24px 24px 80px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+      <p style="font-size: 12px; color: #00AEBB; font-weight: 700">تقييم من حجز فعلي</p>
+      <blockquote style="margin: 0; font-family: Alexandria, sans-serif; font-weight: 500; font-size: 17px; line-height: 1.7">"[اقتباس حقيقي من عميل]"</blockquote>
+      <figcaption style="color: #C9D2EC; font-size: 13px">[الاسم] · [البلد] · <a href="#" style="color: #7FE3EA">كل التقييمات</a></figcaption>
+    </figure>
+  </main>
+
+  <div style="position: absolute; bottom: 0; left: 0; right: 0; background: #FFFFFF; border-top: 1px solid #EEF1F7; padding: 12px 20px 28px; display: flex; align-items: center; gap: 14px; box-shadow: 0 -16px 30px -24px rgba(14,26,68,.5)">
+    <span style="flex: 1"><span style="font-size: 12px; color: #4A5478">من</span> <strong style="font-family: Alexandria, sans-serif; font-weight: 900; font-size: 22px">[السعر]</strong> <span style="font-size: 12px; color: #4A5478">/ للفرد</span><br><span style="font-size: 12px; font-weight: 700; color: #00727C">إلغاء مجاني · السعر نهائي</span></span>
+    <a href="AppCheckout.dc.html" style="text-decoration: none; background: #823A96; color: #FFFFFF; font-weight: 700; font-size: 16px; min-height: 54px; padding: 0 26px; display: inline-flex; align-items: center; border-radius: 999px">اختار المعاد</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2050}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { saved: false }; }
+  renderVals() {
+    const sv = this.state.saved;
+    return {
+      saved: sv ? 'true' : 'false', heartFill: sv ? '#823A96' : 'none', heartStroke: sv ? '#823A96' : 'currentColor',
+      toggleSave: () => this.setState({ saved: !sv }),
+      plan: [
+        { title: 'الاستلام من الفندق', text: 'العربية عندك وتوصلك للمارينا.', color: '#00338D' },
+        { title: 'أول وقفة سنوركل', text: '[اسم الموقع] — شعاب قريبة من السطح.', color: '#00AEBB' },
+        { title: 'الغدا على المركب', text: '[تفاصيل الوجبة]', color: '#823A96' },
+        { title: 'الرجوع للفندق', text: 'توصيل لحد باب الفندق.', color: '#00338D' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

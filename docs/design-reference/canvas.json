@@ -1,0 +1,569 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Apartments.dc.html": {
+      "expand": "fill",
+      "h": 2200,
+      "title": "الشقق الفندقية",
+      "w": 1440,
+      "x": 4560,
+      "y": 5900
+    },
+    "BoatDetail.dc.html": {
+      "expand": "fill",
+      "h": 2300,
+      "is_interactive": true,
+      "title": "تفاصيل مركب — بالساعة أو باليوم",
+      "w": 1440,
+      "x": 4560,
+      "y": 9400
+    },
+    "Boats.dc.html": {
+      "expand": "fill",
+      "h": 2400,
+      "is_interactive": true,
+      "title": "المراكب واليخوت",
+      "w": 1440,
+      "x": 6080,
+      "y": 5900
+    },
+    "Cars.dc.html": {
+      "expand": "fill",
+      "h": 1900,
+      "is_interactive": true,
+      "title": "السيارات والترانسفير",
+      "w": 1440,
+      "x": 9120,
+      "y": 5900
+    },
+    "Direction.dc.html": {
+      "h": 2000,
+      "title": "الاتجاه البصري — Red Sea Pop",
+      "w": 1440,
+      "x": 0,
+      "y": 9400
+    },
+    "Events.dc.html": {
+      "expand": "fill",
+      "h": 2600,
+      "is_interactive": true,
+      "title": "الفعاليات",
+      "w": 1440,
+      "x": 1520,
+      "y": 5900
+    },
+    "Experience.dc.html": {
+      "expand": "fill",
+      "h": 2500,
+      "is_interactive": true,
+      "title": "تفاصيل رحلة",
+      "w": 1440,
+      "x": 6080,
+      "y": 9400
+    },
+    "Flights.dc.html": {
+      "expand": "fill",
+      "h": 2000,
+      "is_interactive": true,
+      "title": "الطيران",
+      "w": 1440,
+      "x": 7600,
+      "y": 5900
+    },
+    "Footer.dc.html": {
+      "expand": "fill",
+      "h": 420,
+      "title": "مكوّن: الفوتر",
+      "w": 1440,
+      "x": 13771,
+      "y": 6110
+    },
+    "Header.dc.html": {
+      "expand": "fill",
+      "h": 90,
+      "title": "مكوّن: الهيدر",
+      "w": 1440,
+      "x": 13771,
+      "y": 5900
+    },
+    "Home.dc.html": {
+      "expand": "fill",
+      "h": 6000,
+      "is_interactive": true,
+      "title": "الرئيسية v2 — Red Sea Pop",
+      "w": 1440,
+      "x": 1520,
+      "y": 9400
+    },
+    "HotelDetail.dc.html": {
+      "expand": "fill",
+      "h": 2400,
+      "is_interactive": true,
+      "title": "تفاصيل فندق — اختيار الغرف",
+      "w": 1440,
+      "x": 3040,
+      "y": 9400
+    },
+    "Hotels.dc.html": {
+      "expand": "fill",
+      "h": 3000,
+      "is_interactive": true,
+      "title": "الفنادق",
+      "w": 1440,
+      "x": 3040,
+      "y": 5900
+    },
+    "Museums.dc.html": {
+      "expand": "fill",
+      "h": 2900,
+      "title": "المتاحف والمعالم",
+      "w": 1440,
+      "x": 12160,
+      "y": 5900
+    },
+    "Tours.dc.html": {
+      "expand": "fill",
+      "h": 3000,
+      "is_interactive": true,
+      "title": "الرحلات",
+      "w": 1440,
+      "x": 0,
+      "y": 5900
+    },
+    "Visa.dc.html": {
+      "expand": "fill",
+      "h": 2400,
+      "title": "التأشيرات",
+      "w": 1440,
+      "x": 10640,
+      "y": 5900
+    },
+    "Guides.dc.html": {
+      "expand": "fill",
+      "h": 3000,
+      "is_interactive": true,
+      "title": "المرشدين السياحيين",
+      "w": 1440,
+      "x": 7600,
+      "y": 9400
+    },
+    "GuideProfile.dc.html": {
+      "expand": "fill",
+      "h": 2750,
+      "is_interactive": true,
+      "title": "صفحة المرشد — الحجز بالساعة",
+      "w": 1440,
+      "x": 9120,
+      "y": 9400
+    },
+    "LogoFamily.dc.html": {
+      "x": 0,
+      "y": 2900,
+      "w": 1440,
+      "h": 2560,
+      "title": "نظام الشعار والمقاسات"
+    },
+    "AppTabBar.dc.html": {
+      "x": 2350,
+      "y": 2800,
+      "w": 390,
+      "h": 84,
+      "page": "app",
+      "title": "مكوّن: شريط التنقل"
+    },
+    "AppSplash.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "app",
+      "title": "شاشة البداية"
+    },
+    "AppLogin.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "app",
+      "title": "الدخول — رقم الموبايل والكود",
+      "is_interactive": true
+    },
+    "AppHome.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 2410,
+      "page": "app",
+      "title": "الرئيسية"
+    },
+    "AppDiscover.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 1740,
+      "page": "app",
+      "title": "استكشف — خريطة ومناطق",
+      "is_interactive": true
+    },
+    "AppTours.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 1945,
+      "page": "app",
+      "title": "قائمة الرحلات",
+      "is_interactive": true
+    },
+    "AppExperience.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 2050,
+      "page": "app",
+      "title": "تفاصيل الرحلة",
+      "is_interactive": true
+    },
+    "AppCheckout.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 1010,
+      "page": "app",
+      "title": "اختار المعاد ← السلة",
+      "is_interactive": true
+    },
+    "AppTicket.dc.html": {
+      "x": 0,
+      "y": 2800,
+      "w": 390,
+      "h": 995,
+      "page": "app",
+      "title": "تم الحجز — التذكرة"
+    },
+    "AppTrips.dc.html": {
+      "x": 470,
+      "y": 2800,
+      "w": 390,
+      "h": 1130,
+      "page": "app",
+      "title": "حجوزاتي — خط الرحلة",
+      "is_interactive": true
+    },
+    "AppCart.dc.html": {
+      "x": 940,
+      "y": 2800,
+      "w": 390,
+      "h": 1140,
+      "page": "app",
+      "title": "سلة الرحلة ← الدفع"
+    },
+    "AppFavorites.dc.html": {
+      "x": 1410,
+      "y": 2800,
+      "w": 390,
+      "h": 1140,
+      "page": "app",
+      "title": "المفضلة"
+    },
+    "AppProfile.dc.html": {
+      "x": 1880,
+      "y": 2800,
+      "w": 390,
+      "h": 1275,
+      "page": "app",
+      "title": "حسابي"
+    },
+    "AppHotels.dc.html": {
+      "x": 0,
+      "y": 4600,
+      "w": 390,
+      "h": 1565,
+      "page": "app",
+      "title": "الفنادق",
+      "is_interactive": true
+    },
+    "AppHotelDetail.dc.html": {
+      "x": 470,
+      "y": 4600,
+      "w": 390,
+      "h": 2220,
+      "page": "app",
+      "title": "تفاصيل الفندق — اختيار الغرف",
+      "is_interactive": true
+    },
+    "AppApartments.dc.html": {
+      "x": 940,
+      "y": 4600,
+      "w": 390,
+      "h": 1690,
+      "page": "app",
+      "title": "الشقق الفندقية"
+    },
+    "AppApartmentDetail.dc.html": {
+      "x": 1410,
+      "y": 4600,
+      "w": 390,
+      "h": 1480,
+      "page": "app",
+      "title": "تفاصيل الشقة"
+    },
+    "AppBoats.dc.html": {
+      "x": 1880,
+      "y": 4600,
+      "w": 390,
+      "h": 1695,
+      "page": "app",
+      "title": "المراكب واليخوت",
+      "is_interactive": true
+    },
+    "AppBoatDetail.dc.html": {
+      "x": 2350,
+      "y": 4600,
+      "w": 390,
+      "h": 1590,
+      "page": "app",
+      "title": "حجز اليخت — بالساعة أو باليوم",
+      "is_interactive": true
+    },
+    "AppFlights.dc.html": {
+      "x": 2820,
+      "y": 4600,
+      "w": 390,
+      "h": 1460,
+      "page": "app",
+      "title": "الطيران — بحث ونتايج",
+      "is_interactive": true
+    },
+    "AppCars.dc.html": {
+      "x": 3290,
+      "y": 4600,
+      "w": 390,
+      "h": 1230,
+      "page": "app",
+      "title": "السيارات والترانسفير",
+      "is_interactive": true
+    },
+    "AppEvents.dc.html": {
+      "x": 0,
+      "y": 7300,
+      "w": 390,
+      "h": 1220,
+      "page": "app",
+      "title": "الفعاليات — حسب اليوم",
+      "is_interactive": true
+    },
+    "AppEventDetail.dc.html": {
+      "x": 470,
+      "y": 7300,
+      "w": 390,
+      "h": 1375,
+      "page": "app",
+      "title": "تفاصيل الفعالية — التذاكر",
+      "is_interactive": true
+    },
+    "AppVisa.dc.html": {
+      "x": 940,
+      "y": 7300,
+      "w": 390,
+      "h": 1290,
+      "page": "app",
+      "title": "التأشيرات — الطلب",
+      "is_interactive": true
+    },
+    "AppMuseums.dc.html": {
+      "x": 1410,
+      "y": 7300,
+      "w": 390,
+      "h": 1780,
+      "page": "app",
+      "title": "المتاحف والمعالم"
+    },
+    "AppMuseumDetail.dc.html": {
+      "x": 1880,
+      "y": 7300,
+      "w": 390,
+      "h": 1300,
+      "page": "app",
+      "title": "تفاصيل المتحف — التذاكر",
+      "is_interactive": true
+    },
+    "AppGuides.dc.html": {
+      "x": 2350,
+      "y": 7300,
+      "w": 390,
+      "h": 1265,
+      "page": "app",
+      "title": "المرشدين",
+      "is_interactive": true
+    },
+    "AppGuideProfile.dc.html": {
+      "x": 2820,
+      "y": 7300,
+      "w": 390,
+      "h": 1345,
+      "page": "app",
+      "title": "صفحة المرشد — الحجز",
+      "is_interactive": true
+    },
+    "AppShop.dc.html": {
+      "x": 3290,
+      "y": 7300,
+      "w": 390,
+      "h": 1130,
+      "page": "app",
+      "title": "متجر الهدايا"
+    },
+    "AppPayment.dc.html": {
+      "x": 3290,
+      "y": 0,
+      "w": 390,
+      "h": 1420,
+      "page": "app",
+      "title": "الدفع",
+      "is_interactive": true
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-06T01:20:22.615Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas",
+    "page": "app"
+  },
+  "noteOrder": [
+    "row-listings-a",
+    "row-v2",
+    "row-identity",
+    "app-row-1",
+    "app-row-2",
+    "app-row-3",
+    "app-row-4"
+  ],
+  "notes": {
+    "row-listings-a": {
+      "kind": "title1",
+      "maxW": 8000,
+      "text": "صفحات الموديولز — الرحلات · الفعاليات · الفنادق · الشقق الفندقية · المراكب واليخوت · الطيران · السيارات والترانسفير · التأشيرات · المتاحف والمعالم",
+      "w": 240,
+      "x": 0,
+      "y": 5600
+    },
+    "row-v2": {
+      "kind": "title1",
+      "maxW": 10560,
+      "text": "الاتجاه الجديد — Red Sea Pop · الرئيسية · صفحات التفاصيل · المرشدين",
+      "w": 240,
+      "x": 0,
+      "y": 9100
+    },
+    "row-identity": {
+      "kind": "title1",
+      "maxW": 1440,
+      "text": "الهوية — نظام الشعار",
+      "w": 240,
+      "x": 0,
+      "y": 2560
+    },
+    "app-row-1": {
+      "kind": "title1",
+      "maxW": 3200,
+      "text": "التطبيق — الدخول · الرئيسية · الاستكشاف · الحجز",
+      "w": 240,
+      "x": 0,
+      "y": -300,
+      "page": "app"
+    },
+    "app-row-2": {
+      "kind": "title1",
+      "maxW": 3200,
+      "text": "التطبيق — التذكرة · حجوزاتي · سلة الرحلة · المفضلة · حسابي",
+      "w": 240,
+      "x": 0,
+      "y": 2500,
+      "page": "app"
+    },
+    "app-row-3": {
+      "kind": "title1",
+      "maxW": 3700,
+      "text": "التطبيق — الإقامة · المراكب · الطيران · السيارات",
+      "w": 240,
+      "x": 0,
+      "y": 4300,
+      "page": "app"
+    },
+    "app-row-4": {
+      "kind": "title1",
+      "maxW": 3700,
+      "text": "التطبيق — الفعاليات · التأشيرات · المتاحف · المرشدين · المتجر",
+      "w": 240,
+      "x": 0,
+      "y": 7000,
+      "page": "app"
+    }
+  },
+  "order": [
+    "Header.dc.html",
+    "Footer.dc.html",
+    "Tours.dc.html",
+    "Events.dc.html",
+    "Hotels.dc.html",
+    "Direction.dc.html",
+    "Home.dc.html",
+    "Apartments.dc.html",
+    "Boats.dc.html",
+    "Flights.dc.html",
+    "Cars.dc.html",
+    "Visa.dc.html",
+    "Museums.dc.html",
+    "HotelDetail.dc.html",
+    "BoatDetail.dc.html",
+    "Experience.dc.html",
+    "Guides.dc.html",
+    "GuideProfile.dc.html",
+    "LogoFamily.dc.html",
+    "AppTabBar.dc.html",
+    "AppSplash.dc.html",
+    "AppLogin.dc.html",
+    "AppHome.dc.html",
+    "AppDiscover.dc.html",
+    "AppTours.dc.html",
+    "AppExperience.dc.html",
+    "AppCheckout.dc.html",
+    "AppTicket.dc.html",
+    "AppTrips.dc.html",
+    "AppCart.dc.html",
+    "AppFavorites.dc.html",
+    "AppProfile.dc.html",
+    "AppHotels.dc.html",
+    "AppHotelDetail.dc.html",
+    "AppApartments.dc.html",
+    "AppApartmentDetail.dc.html",
+    "AppBoats.dc.html",
+    "AppBoatDetail.dc.html",
+    "AppFlights.dc.html",
+    "AppCars.dc.html",
+    "AppEvents.dc.html",
+    "AppEventDetail.dc.html",
+    "AppVisa.dc.html",
+    "AppMuseums.dc.html",
+    "AppMuseumDetail.dc.html",
+    "AppGuides.dc.html",
+    "AppGuideProfile.dc.html",
+    "AppShop.dc.html",
+    "AppPayment.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "web",
+      "name": "الموقع"
+    },
+    {
+      "id": "app",
+      "name": "التطبيق"
+    }
+  ],
+  "title": "Sharm GO — Website Redesign"
+}

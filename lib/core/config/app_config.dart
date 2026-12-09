@@ -25,6 +25,6 @@ class AppConfig {
   /// Moyasar API key used by the SDK (Basic auth for /v1/payments).
   /// Supply it at build/run time via --dart-define:
   /// `flutter run --dart-define=MOYASAR_API_KEY=sk_test_xxxxxxxxxxxxx`
-  static const String moyasarApiKey =
-      'sk_test_45R5KUtbjDaHJrmBemmqhjLcmySFzXygqzwBZBYW';
+  /// Never hard-code it: the repository is public.
+  static const String moyasarApiKey = String.fromEnvironment('MOYASAR_API_KEY');
 }

@@ -1,16 +1,12 @@
-import 'dart:convert';
 import 'dart:developer';
-import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:dio/io.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../config/app_config.dart';
 import '../localization/locale_provider.dart';
 import '../router/app_router.dart';
-import 'mock_api_interceptor.dart';
 import 'safe_auth_storage.dart';
 
 /// Global callback registered by AuthNotifier to reset auth state
@@ -44,16 +40,6 @@ final dioProvider = Provider<Dio>((ref) {
     ),
   );
 
-  // Allow self-signed or intermediate staging certificates to prevent SSL handshake aborts
-  dio.httpClientAdapter = IOHttpClientAdapter(
-    createHttpClient: () {
-      final client = HttpClient();
-      client.badCertificateCallback =
-          (X509Certificate cert, String host, int port) => true;
-      return client;
-    },
-  );
-
   dio.interceptors.add(
     InterceptorsWrapper(
       onRequest: (options, handler) async {
@@ -69,66 +55,11 @@ final dioProvider = Provider<Dio>((ref) {
           options.headers['Authorization'] = 'Bearer $token';
         }
 
-        log('🚀 [DIO REQUEST] ${options.method} ${options.uri}');
-        final headersFormatted = options.headers.entries
-            .map((e) => '   ${e.key}: ${e.value}')
-            .join('\n');
-        log('📋 [REQUEST HEADERS]:\n$headersFormatted');
-        if (kDebugMode) {
-          debugPrint('🚀 [DIO REQUEST] ${options.method} ${options.uri}');
-          debugPrint('📋 [REQUEST HEADERS]:\n$headersFormatted');
-        }
-
-        if (options.data != null) {
-          String bodyFormatted;
-          try {
-            if (options.data is FormData) {
-              final formData = options.data as FormData;
-              final fields = formData.fields
-                  .map((e) => '   ${e.key}: ${e.value}')
-                  .join('\n');
-              final files = formData.files
-                  .map((e) => '   ${e.key}: ${e.value.filename}')
-                  .join('\n');
-              bodyFormatted = 'FormData fields:\n$fields';
-              if (files.isNotEmpty) {
-                bodyFormatted += '\nFormData files:\n$files';
-              }
-            } else if (options.data is Map || options.data is List) {
-              bodyFormatted =
-                  const JsonEncoder.withIndent('  ').convert(options.data);
-            } else {
-              bodyFormatted = options.data.toString();
-            }
-          } catch (_) {
-            bodyFormatted = options.data.toString();
-          }
-          log('📦 [REQUEST BODY]:\n$bodyFormatted');
-          if (kDebugMode) {
-            debugPrint('📦 [REQUEST BODY]:\n$bodyFormatted');
-          }
-        }
+        if (kDebugMode) debugPrint('→ ${options.method} ${options.uri}');
         return handler.next(options);
       },
       onResponse: (response, handler) {
-        log('✅ [DIO RESPONSE ${response.statusCode}] ${response.requestOptions.uri}');
-        if (response.data != null) {
-          String resBodyFormatted;
-          try {
-            if (response.data is Map || response.data is List) {
-              resBodyFormatted =
-                  const JsonEncoder.withIndent('  ').convert(response.data);
-            } else {
-              resBodyFormatted = response.data.toString();
-            }
-          } catch (_) {
-            resBodyFormatted = response.data.toString();
-          }
-          log('📄 [RESPONSE BODY]:\n$resBodyFormatted');
-          if (kDebugMode) {
-            debugPrint('📄 [RESPONSE BODY]:\n$resBodyFormatted');
-          }
-        }
+        if (kDebugMode) debugPrint('← ${response.statusCode} ${response.requestOptions.uri}');
         final resData = response.data;
         if (resData is Map) {
           final s = resData['status'];
@@ -166,10 +97,7 @@ final dioProvider = Provider<Dio>((ref) {
         return handler.next(response);
       },
       onError: (DioException error, handler) async {
-        log('❌ [DIO ERROR] ${error.type} for ${error.requestOptions.uri}: ${error.message}');
-        if (error.response?.data != null) {
-          log('📄 [DIO ERROR DATA] ${error.response?.data}');
-        }
+        if (kDebugMode) debugPrint('✗ ${error.response?.statusCode ?? error.type} ${error.requestOptions.uri}');
 
         final path = error.requestOptions.path;
         final isAuthPath = path.contains('/login') ||
@@ -209,8 +137,7 @@ final dioProvider = Provider<Dio>((ref) {
     ),
   );
 
-  // Fallback to rich mock data when server is completely unreachable or offline
-  dio.interceptors.add(MockApiInterceptor());
+  // No offline mock fallback: Sharm GO must never show (or log in with) fabricated data.
 
   return dio;
 });

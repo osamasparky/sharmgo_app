@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Sharm GO App — حجز اليخت</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#00338D}
+*{box-sizing:border-box}
+h1,h2,h3{font-family:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;margin:0;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+dl,dd{margin:0}
+.img{position:relative;overflow:hidden;color:#fff}
+.img.sea{background:radial-gradient(120% 90% at 75% 0%,#5FE0E6 0%,#12A7B5 30%,#0B5E8C 70%,#0E1A44 100%)}
+.img.lagoon{background:linear-gradient(180deg,#BFEFF2 0%,#5FD3DB 40%,#0FA0B0 75%,#0B5E8C 100%)}
+.img.desert{background:linear-gradient(180deg,#FFD08A 0%,#F09A5B 38%,#C2566A 72%,#5B2A6E 100%)}
+.img.dawn{background:linear-gradient(180deg,#2B1D63 0%,#8C4A8A 40%,#F09A5B 80%,#FFD08A 100%)}
+.img.night{background:radial-gradient(90% 70% at 30% 10%,#6A3D9A 0%,#2B1D63 45%,#0E1A44 100%)}
+.img.party{background:radial-gradient(70% 60% at 70% 20%,#00AEBB 0%,#2B1D63 55%,#120B33 100%)}
+.img.fire{background:radial-gradient(70% 60% at 50% 80%,#F09A5B 0%,#8C3B5E 45%,#1A1240 100%)}
+.img.sunset{background:linear-gradient(180deg,#FFD08A 0%,#F09A5B 38%,#2B7FA3 100%)}
+.img.sand{background:linear-gradient(180deg,#9BE3EA 0%,#CDEFEF 45%,#F3E2C4 60%,#E8CFA6 100%)}
+.img.room{background:linear-gradient(135deg,#F7EFE4 0%,#E8D8C3 50%,#BFD9DE 100%);color:#0E1A44}
+.img.warm{background:linear-gradient(160deg,#FFE7C7 0%,#F5C8A0 45%,#D99A86 100%)}
+.img.stone{background:linear-gradient(160deg,#F3DDB8 0%,#D9AE7C 45%,#9C6A4A 100%)}
+.img.studio{background:radial-gradient(80% 70% at 50% 40%,#FFFFFF 0%,#E9EEF7 60%,#D5DDEC 100%);color:#0E1A44}
+.img.navy{background:linear-gradient(160deg,#16224F,#00338D)}
+.img.map{background-color:#E3F6F8;background-image:radial-gradient(circle at 1px 1px,rgba(0,51,141,.16) 1px,transparent 0);background-size:20px 20px;color:#0E1A44}
+.cap{position:absolute;bottom:10px;right:10px;font-size:10px;font-weight:600;background:rgba(14,26,68,.55);color:#fff;padding:3px 9px;border-radius:999px}
+.badge{position:absolute;top:12px;right:12px;background:#FFFFFF;color:#0E1A44;font-weight:700;font-size:12px;padding:5px 10px;border-radius:999px}
+.chip{border:1px solid #E4E8F2;background:#FFFFFF;border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-size:13px;font-weight:600;color:#0E1A44;white-space:nowrap;display:inline-flex;align-items:center;text-decoration:none}
+.chip.on{background:#0E1A44;color:#FFFFFF;border-color:#0E1A44;font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 20px;scrollbar-width:none}
+.icon-btn{width:44px;height:44px;border-radius:999px;background:#F4F6FB;display:inline-flex;align-items:center;justify-content:center;color:#0E1A44;text-decoration:none;border:0;flex-shrink:0}
+.glass{width:44px;height:44px;border-radius:999px;background:rgba(255,255,255,.92);display:inline-flex;align-items:center;justify-content:center;color:#0E1A44;text-decoration:none;border:0}
+.step{width:40px;height:40px;border-radius:50%;border:1px solid #E4E8F2;background:#fff;font:inherit;font-size:19px;font-weight:700;color:#0E1A44;cursor:pointer}
+.step.plus{border-color:#823A96;color:#823A96}
+.field{display:flex;flex-direction:column;gap:3px;background:#F4F6FB;border-radius:16px;padding:10px 14px;min-width:0}
+.field span{font-size:12px;font-weight:600;color:#4A5478}
+.field input,.field select{border:0;background:transparent;font:inherit;font-size:15px;font-weight:700;color:#0E1A44;outline:none;padding:0;min-height:24px;width:100%;min-width:0}
+.bar{position:absolute;bottom:0;left:0;right:0;background:#FFFFFF;border-top:1px solid #EEF1F7;padding:12px 20px 28px;display:flex;align-items:center;gap:14px;box-shadow:0 -16px 30px -24px rgba(14,26,68,.5)}
+.cta{text-decoration:none;background:#823A96;color:#FFFFFF;font-weight:700;font-size:16px;min-height:54px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:0;font-family:inherit;cursor:pointer}
+.tile{background:#F4F6FB;border-radius:18px;padding:12px 14px}
+.tile span{font-size:12px;color:#4A5478}
+.sec{display:flex;flex-direction:column;gap:12px}
+.h2{font-size:20px;font-weight:900}
+.muted{color:#4A5478}
+.sticker{display:inline-block;transform:rotate(-6deg);background:#FFFFFF;color:#823A96;font-family:Alexandria,sans-serif;font-weight:900;font-size:14px;padding:3px 12px;border-radius:10px}
+.price strong{font-family:Alexandria,sans-serif;font-size:17px;color:#0E1A44}
+.price{font-size:12px;color:#4A5478;white-space:nowrap}
+.card{text-decoration:none;color:#0E1A44;display:flex;flex-direction:column;gap:10px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#F4F6FB;border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;border-radius:999px;min-height:40px;font:inherit;font-weight:600;color:#4A5478;cursor:pointer}
+.seg button.on{background:#FFFFFF;color:#0E1A44;font-weight:700;box-shadow:0 4px 10px -6px rgba(14,26,68,.4)}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; min-height: 844px; position: relative; background: #FFFFFF; color: #0E1A44; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; padding-bottom: 120px">
+<div class="img sea" style="height: 340px; border-radius: 0 0 0 130px"><div style="position: absolute; top: 54px; left: 16px; right: 16px; display: flex; justify-content: space-between; z-index: 2">
+      <a href="AppBoats.dc.html" class="glass" aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+      <span style="display: flex; gap: 8px"><button type="button" class="glass" aria-label="مشاركة"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"></path></svg></button><button type="button" class="glass" aria-label="حفظ في المفضلة"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button></span>
+    </div><span class="cap" style="bottom: 18px; right: 18px">صورة: اليخت في المية التركواز</span></div>
+  <main style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 24px">
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <span style="align-self: flex-start; background: #F4F6FB; font-weight: 700; font-size: 12px; padding: 5px 10px; border-radius: 999px">يخت خاص · مارينا [الاسم]</span>
+      <h1 style="font-size: 26px; font-weight: 900">يخت [الاسم]</h1>
+      <p style="font-size: 14px; color: #4A5478"><strong style="color: #0E1A44">★ [التقييم]</strong> · كابتن مرخّص رقم [رقم الترخيص]</p>
+    </section>
+    <ul style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center">
+      <li class="tile" style="padding: 10px 4px"><span>الطول</span><br><strong style="font-size: 13px">[ م ]</strong></li>
+      <li class="tile" style="padding: 10px 4px"><span>الأفراد</span><br><strong style="font-size: 13px">حتى 12</strong></li>
+      <li class="tile" style="padding: 10px 4px"><span>كابينة</span><br><strong style="font-size: 13px">1</strong></li>
+      <li class="tile" style="padding: 10px 4px"><span>الطاقم</span><br><strong style="font-size: 13px">3</strong></li>
+    </ul>
+    <section class="sec" style="border: 1px solid #E4E8F2; border-radius: 26px; padding: 16px; gap: 16px">
+      <h2 class="h2">احجز اليخت</h2>
+      <div class="seg" role="tablist" aria-label="نوع الحجز">
+        <sc-if value="{{hourly}}" hint-placeholder-val="{{ true }}"><button type="button" role="tab" aria-selected="true" class="on">بالساعة</button><button type="button" role="tab" aria-selected="false" onClick="{{toDay}}">باليوم</button></sc-if>
+        <sc-if value="{{daily}}" hint-placeholder-val="{{ false }}"><button type="button" role="tab" aria-selected="false" onClick="{{toHour}}">بالساعة</button><button type="button" role="tab" aria-selected="true" class="on">باليوم</button></sc-if>
+      </div>
+      <label class="field"><span>اليوم</span><input type="text" value="بكرة · [التاريخ]"></label>
+      <sc-if value="{{hourly}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 13px; font-weight: 700; color: #4A5478">بداية الرحلة</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{slots}}" as="s" hint-placeholder-count="5"><span style="min-height: 40px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px; font-size: 13px; font-weight: 700; border: {{s.border}}; background: {{s.bg}}; color: {{s.fg}}; text-decoration: {{s.td}}">{{s.t}}</span></sc-for></div>
+          <div style="display: flex; justify-content: space-between; align-items: center"><span><strong>عدد الساعات</strong><br><span style="font-size: 12px; color: #4A5478">أقل حاجة ساعتين</span></span><span style="display: flex; align-items: center; gap: 10px"><button type="button" class="step" aria-label="قلّل الساعات" onClick="{{hDec}}">−</button><span aria-live="polite" style="min-width: 18px; text-align: center; font-weight: 800; font-size: 18px">{{hours}}</span><button type="button" class="step plus" aria-label="زوّد الساعات" onClick="{{hInc}}">+</button></span></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{daily}}" hint-placeholder-val="{{ false }}">
+        <p style="font-size: 14px; background: #F4F6FB; border-radius: 16px; padding: 12px">من <strong>[الساعة]</strong> لحد <strong>[الساعة]</strong> · غدا وسنوركل في محطتين</p>
+      </sc-if>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 13px; font-weight: 700; color: #4A5478">إضافات</span>
+        <label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #823A96"><span style="flex: 1">غدا على المركب</span><span class="muted" style="font-size: 13px">+ [السعر]</span></label>
+        <label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="checkbox" style="width: 20px; height: 20px; accent-color: #823A96"><span style="flex: 1">أدوات سنوركل وغطس</span><span class="muted" style="font-size: 13px">+ [السعر]</span></label>
+        <label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="checkbox" style="width: 20px; height: 20px; accent-color: #823A96"><span style="flex: 1">زينة عيد ميلاد / خطوبة</span><span class="muted" style="font-size: 13px">+ [السعر]</span></label>
+      </div>
+    </section>
+    <section class="sec">
+      <h2 class="h2">مسارات مقترحة</h2>
+      <div style="display: flex; gap: 10px; overflow-x: auto">
+        <span class="img sea" style="flex: 0 0 150px; height: 120px; border-radius: 20px; display: flex; align-items: flex-end; padding: 10px; font-weight: 800">رأس محمد</span>
+        <span class="img lagoon" style="flex: 0 0 150px; height: 120px; border-radius: 20px; display: flex; align-items: flex-end; padding: 10px; font-weight: 800">جزيرة تيران</span>
+        <span class="img sunset" style="flex: 0 0 150px; height: 120px; border-radius: 20px; display: flex; align-items: flex-end; padding: 10px; font-weight: 800">جولة الغروب</span>
+      </div>
+    </section>
+    <section style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+      <div style="background: #E3F6F8; border-radius: 22px; padding: 14px; font-size: 13px"><strong style="font-size: 15px; font-family: Alexandria, sans-serif">متضمن</strong><br>✓ الكابتن والطاقم<br>✓ الوقود<br>✓ مية ومشروبات</div>
+      <div style="background: #F4F6FB; border-radius: 22px; padding: 14px; font-size: 13px; color: #2E3A63"><strong style="font-size: 15px; font-family: Alexandria, sans-serif; color: #0E1A44">قبل ما تحجز</strong><br>– رسوم المارينا [متضمنة؟]<br>– الطلعة ممكن تتأجل لو البحر عالي</div>
+    </section>
+  </main>
+  <div class="bar">
+    <span style="flex: 1"><span style="font-size: 12px; color: #4A5478">{{summary}}</span><br><strong style="font-family: Alexandria, sans-serif; font-weight: 900; font-size: 21px">[الإجمالي]</strong></span>
+    <a href="AppCart.dc.html" class="cta">احجز اليخت</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1590}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 'h', hours: 3 }; }
+  renderVals() {
+    const st = this.state, h = st.mode === 'h';
+    const slot = (t, on, off) => ({ t, border: on ? '2px solid #823A96' : '1px solid #E4E8F2', bg: on ? '#F3EAF6' : off ? '#F4F6FB' : '#FFFFFF', fg: on ? '#823A96' : off ? '#C9D2EC' : '#0E1A44', td: off ? 'line-through' : 'none' });
+    return {
+      hourly: h, daily: !h,
+      toDay: () => this.setState({ mode: 'd' }), toHour: () => this.setState({ mode: 'h' }),
+      hours: st.hours,
+      hInc: () => this.setState({ hours: Math.min(10, st.hours + 1) }),
+      hDec: () => this.setState({ hours: Math.max(2, st.hours - 1) }),
+      slots: [slot('[9:00]', false, true), slot('[10:00]', true, false), slot('[12:00]', false, false), slot('[2:00]', false, false), slot('[4:00] غروب', false, false)],
+      summary: h ? st.hours + ' ساعات · بكرة' : 'يوم كامل · بكرة'
+    };
+  }
+}
+</script>
+</body>
+</html>

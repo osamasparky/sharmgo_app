@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Sharm GO App — المراكب واليخوت</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#00338D}
+*{box-sizing:border-box}
+h1,h2,h3{font-family:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;margin:0;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+dl,dd{margin:0}
+.img{position:relative;overflow:hidden;color:#fff}
+.img.sea{background:radial-gradient(120% 90% at 75% 0%,#5FE0E6 0%,#12A7B5 30%,#0B5E8C 70%,#0E1A44 100%)}
+.img.lagoon{background:linear-gradient(180deg,#BFEFF2 0%,#5FD3DB 40%,#0FA0B0 75%,#0B5E8C 100%)}
+.img.desert{background:linear-gradient(180deg,#FFD08A 0%,#F09A5B 38%,#C2566A 72%,#5B2A6E 100%)}
+.img.dawn{background:linear-gradient(180deg,#2B1D63 0%,#8C4A8A 40%,#F09A5B 80%,#FFD08A 100%)}
+.img.night{background:radial-gradient(90% 70% at 30% 10%,#6A3D9A 0%,#2B1D63 45%,#0E1A44 100%)}
+.img.party{background:radial-gradient(70% 60% at 70% 20%,#00AEBB 0%,#2B1D63 55%,#120B33 100%)}
+.img.fire{background:radial-gradient(70% 60% at 50% 80%,#F09A5B 0%,#8C3B5E 45%,#1A1240 100%)}
+.img.sunset{background:linear-gradient(180deg,#FFD08A 0%,#F09A5B 38%,#2B7FA3 100%)}
+.img.sand{background:linear-gradient(180deg,#9BE3EA 0%,#CDEFEF 45%,#F3E2C4 60%,#E8CFA6 100%)}
+.img.room{background:linear-gradient(135deg,#F7EFE4 0%,#E8D8C3 50%,#BFD9DE 100%);color:#0E1A44}
+.img.warm{background:linear-gradient(160deg,#FFE7C7 0%,#F5C8A0 45%,#D99A86 100%)}
+.img.stone{background:linear-gradient(160deg,#F3DDB8 0%,#D9AE7C 45%,#9C6A4A 100%)}
+.img.studio{background:radial-gradient(80% 70% at 50% 40%,#FFFFFF 0%,#E9EEF7 60%,#D5DDEC 100%);color:#0E1A44}
+.img.navy{background:linear-gradient(160deg,#16224F,#00338D)}
+.img.map{background-color:#E3F6F8;background-image:radial-gradient(circle at 1px 1px,rgba(0,51,141,.16) 1px,transparent 0);background-size:20px 20px;color:#0E1A44}
+.cap{position:absolute;bottom:10px;right:10px;font-size:10px;font-weight:600;background:rgba(14,26,68,.55);color:#fff;padding:3px 9px;border-radius:999px}
+.badge{position:absolute;top:12px;right:12px;background:#FFFFFF;color:#0E1A44;font-weight:700;font-size:12px;padding:5px 10px;border-radius:999px}
+.chip{border:1px solid #E4E8F2;background:#FFFFFF;border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-size:13px;font-weight:600;color:#0E1A44;white-space:nowrap;display:inline-flex;align-items:center;text-decoration:none}
+.chip.on{background:#0E1A44;color:#FFFFFF;border-color:#0E1A44;font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 20px;scrollbar-width:none}
+.icon-btn{width:44px;height:44px;border-radius:999px;background:#F4F6FB;display:inline-flex;align-items:center;justify-content:center;color:#0E1A44;text-decoration:none;border:0;flex-shrink:0}
+.glass{width:44px;height:44px;border-radius:999px;background:rgba(255,255,255,.92);display:inline-flex;align-items:center;justify-content:center;color:#0E1A44;text-decoration:none;border:0}
+.step{width:40px;height:40px;border-radius:50%;border:1px solid #E4E8F2;background:#fff;font:inherit;font-size:19px;font-weight:700;color:#0E1A44;cursor:pointer}
+.step.plus{border-color:#823A96;color:#823A96}
+.field{display:flex;flex-direction:column;gap:3px;background:#F4F6FB;border-radius:16px;padding:10px 14px;min-width:0}
+.field span{font-size:12px;font-weight:600;color:#4A5478}
+.field input,.field select{border:0;background:transparent;font:inherit;font-size:15px;font-weight:700;color:#0E1A44;outline:none;padding:0;min-height:24px;width:100%;min-width:0}
+.bar{position:absolute;bottom:0;left:0;right:0;background:#FFFFFF;border-top:1px solid #EEF1F7;padding:12px 20px 28px;display:flex;align-items:center;gap:14px;box-shadow:0 -16px 30px -24px rgba(14,26,68,.5)}
+.cta{text-decoration:none;background:#823A96;color:#FFFFFF;font-weight:700;font-size:16px;min-height:54px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:0;font-family:inherit;cursor:pointer}
+.tile{background:#F4F6FB;border-radius:18px;padding:12px 14px}
+.tile span{font-size:12px;color:#4A5478}
+.sec{display:flex;flex-direction:column;gap:12px}
+.h2{font-size:20px;font-weight:900}
+.muted{color:#4A5478}
+.sticker{display:inline-block;transform:rotate(-6deg);background:#FFFFFF;color:#823A96;font-family:Alexandria,sans-serif;font-weight:900;font-size:14px;padding:3px 12px;border-radius:10px}
+.price strong{font-family:Alexandria,sans-serif;font-size:17px;color:#0E1A44}
+.price{font-size:12px;color:#4A5478;white-space:nowrap}
+.card{text-decoration:none;color:#0E1A44;display:flex;flex-direction:column;gap:10px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#F4F6FB;border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;border-radius:999px;min-height:40px;font:inherit;font-weight:600;color:#4A5478;cursor:pointer}
+.seg button.on{background:#FFFFFF;color:#0E1A44;font-weight:700;box-shadow:0 4px 10px -6px rgba(14,26,68,.4)}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; min-height: 844px; position: relative; background: #FFFFFF; color: #0E1A44; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; padding-bottom: 40px">
+<header style="padding: 56px 20px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px">
+    <a href="AppHome.dc.html" class="icon-btn" aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+    <span style="display: flex; flex-direction: column; align-items: center; text-align: center"><h1 style="font-size: 20px; font-weight: 900">المراكب واليخوت</h1><span style="font-size: 12px; color: #4A5478">بكرة · 6 أفراد</span></span>
+    <button type="button" class="icon-btn" aria-label="بحث"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+  </header>
+  <div style="padding: 14px 20px 0">
+    <div class="seg" role="tablist" aria-label="نوع الحجز">
+      <sc-if value="{{hourly}}" hint-placeholder-val="{{ true }}"><button type="button" role="tab" aria-selected="true" class="on">بالساعة</button><button type="button" role="tab" aria-selected="false" onClick="{{toDay}}">باليوم</button></sc-if>
+      <sc-if value="{{daily}}" hint-placeholder-val="{{ false }}"><button type="button" role="tab" aria-selected="false" onClick="{{toHour}}">بالساعة</button><button type="button" role="tab" aria-selected="true" class="on">باليوم</button></sc-if>
+    </div>
+  </div>
+  <div class="chips" style="padding-top: 14px"><button type="button" class="chip on">الكل</button><button type="button" class="chip">يخوت خاصة</button><button type="button" class="chip">قاع زجاجي</button><button type="button" class="chip">سبيد بوت</button><button type="button" class="chip">كاتاماران</button><button type="button" class="chip">مناسبات</button></div>
+  <section style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 22px">
+    <sc-for list="{{boats}}" as="b" hint-placeholder-count="4">
+      <a href="AppBoatDetail.dc.html" class="card">
+        <div class="img {{b.mood}}" style="height: 210px; border-radius: {{b.radius}}"><span class="badge">{{b.type}}</span><span style="position: absolute; top: 12px; left: 12px; background: #0E1A44; color: #fff; font-weight: 700; font-size: 12px; padding: 5px 10px; border-radius: 999px">حتى {{b.cap}} فرد</span><span class="cap">{{b.photo}}</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px">
+          <span style="display: flex; flex-direction: column; gap: 4px"><h3 style="font-size: 17px; font-weight: 800">{{b.name}}</h3><span style="font-size: 13px; color: #4A5478">{{b.facts}}</span><span style="font-size: 13px; font-weight: 700">★ [التقييم] <span style="color: #4A5478; font-weight: 500">· مرخّص</span></span></span>
+          <span class="price" style="text-align: left">من<br><strong>[السعر]</strong><br>{{unit}}</span>
+        </div>
+      </a>
+    </sc-for>
+  </section>
+  <section style="padding: 26px 20px 0">
+    <div style="background: #0E1A44; color: #fff; border-radius: 26px 26px 26px 90px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="font-size: 19px; font-weight: 900">حجز يخت خاص.. بخطوات واضحة</h2>
+      <ol style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #C9D2EC">
+        <li><strong style="color: #00AEBB; font-family: Alexandria, sans-serif">01</strong> اختار المركب والمعاد والمدة</li>
+        <li><strong style="color: #00AEBB; font-family: Alexandria, sans-serif">02</strong> زوّد الأكل أو الغطس أو الزينة</li>
+        <li><strong style="color: #00AEBB; font-family: Alexandria, sans-serif">03</strong> الكابتن بيأكد ويكلمك على واتساب</li>
+      </ol>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1695}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 'h' }; }
+  renderVals() {
+    const h = this.state.mode === 'h';
+    return {
+      hourly: h, daily: !h, unit: h ? 'للساعة' : 'لليوم',
+      toDay: () => this.setState({ mode: 'd' }), toHour: () => this.setState({ mode: 'h' }),
+      boats: [
+        { name: 'يخت [الاسم]', type: 'يخت خاص', cap: 12, facts: '[الطول] متر · كابينة · حمام', mood: 'sea', radius: '28px 28px 28px 110px', photo: 'صورة: اليخت من فوق' },
+        { name: 'مركب بقاع زجاجي', type: 'قاع زجاجي', cap: 20, facts: 'مناسب للأطفال · ساعتين', mood: 'lagoon', radius: '28px', photo: 'صورة: الشعاب من القاع' },
+        { name: 'سبيد بوت [الاسم]', type: 'سبيد بوت', cap: 6, facts: 'سريع · لتيران ورأس محمد', mood: 'sunset', radius: '28px', photo: 'صورة: سبيد بوت' },
+        { name: 'كاتاماران [الاسم]', type: 'كاتاماران', cap: 30, facts: 'سطح واسع · مناسبات', mood: 'sand', radius: '28px', photo: 'صورة: الكاتاماران' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

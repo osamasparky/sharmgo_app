@@ -2,8 +2,10 @@ class ApiEndpoints {
   ApiEndpoints._();
 
   // Base URL (Laravel API)
-  static const String baseUrlB = 'https://modeef-e.com';
-  // static const String baseUrlB = 'https://staging.modeef-e.com';
+  // Sharm GO (Booking Core). Override at build time:
+  //   --dart-define=SG_SITE_URL=https://sharmgo.com
+  static const String baseUrlB =
+      String.fromEnvironment('SG_SITE_URL', defaultValue: 'https://staging.sharmgo.com');
 
   static const String baseUrl = '$baseUrlB/api';
 

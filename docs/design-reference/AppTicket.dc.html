@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Sharm GO App — تم الحجز</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#00338D}
+*{box-sizing:border-box}
+h1,h2,h3{font-family:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;margin:0;text-wrap:balance}
+p{margin:0}
+.img{position:relative;overflow:hidden}
+.img.desert{background:linear-gradient(180deg,#FFD08A 0%,#F09A5B 38%,#C2566A 72%,#5B2A6E 100%)}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; min-height: 844px; position: relative; background: #F4F6FB; color: #0E1A44; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; padding-bottom: 40px">
+  <div style="height: 330px; background: radial-gradient(120% 90% at 80% 0%, #9A4BAE 0%, #823A96 45%, #3A1F63 100%); border-radius: 0 0 0 120px; position: relative; overflow: hidden; color: #FFFFFF; padding: 70px 24px 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+    <svg aria-hidden="true" viewBox="0 0 600 600" style="position: absolute; left: -200px; top: -140px; width: 520px; height: 520px; opacity: .14"><path d="M70 120 Q60 60 120 70 L470 230 Q530 260 470 300 L140 520 Q80 560 75 490 Z" fill="#FFFFFF"></path></svg>
+    <span style="width: 64px; height: 64px; border-radius: 50%; background: #00AEBB; display: inline-flex; align-items: center; justify-content: center; position: relative"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0E1A44" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span>
+    <h1 style="font-size: 30px; font-weight: 900; position: relative">اتحجزت!</h1>
+    <p style="color: #F3EAF6; font-size: 15px; position: relative">التذكرة وصلتك على الواتساب والإيميل.</p>
+    <span style="position: absolute; top: 74px; left: 40px; transform: rotate(-8deg); background: #FFFFFF; color: #823A96; font-family: Alexandria, sans-serif; font-weight: 900; font-size: 18px; padding: 3px 12px; border-radius: 10px" dir="ltr">GO!</span>
+  </div>
+
+  <article aria-label="تذكرة الحجز" style="margin: -110px 20px 0; position: relative; background: #FFFFFF; border-radius: 28px; box-shadow: 0 30px 60px -30px rgba(14,26,68,.5); overflow: hidden">
+    <div style="display: flex; gap: 12px; align-items: center; padding: 18px">
+      <span class="img desert" style="width: 60px; height: 60px; border-radius: 16px; flex-shrink: 0"></span>
+      <span style="flex: 1"><strong style="font-family: Alexandria, sans-serif; font-weight: 800; font-size: 17px">رحلة رأس محمد البحرية</strong><br><span style="font-size: 12px; color: #4A5478">[اسم المشغّل] · مرخّص</span></span>
+    </div>
+    <dl style="margin: 0; padding: 0 18px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px">
+      <div><dt style="font-size: 12px; color: #4A5478">اليوم</dt><dd style="margin: 0; font-weight: 800">بكرة · [التاريخ]</dd></div>
+      <div><dt style="font-size: 12px; color: #4A5478">الاستلام</dt><dd style="margin: 0; font-weight: 800">[الساعة]</dd></div>
+      <div><dt style="font-size: 12px; color: #4A5478">من</dt><dd style="margin: 0; font-weight: 800">[اسم الفندق]</dd></div>
+      <div><dt style="font-size: 12px; color: #4A5478">الأفراد</dt><dd style="margin: 0; font-weight: 800">2 بالغين</dd></div>
+    </dl>
+    <div aria-hidden="true" style="position: relative; height: 24px; display: flex; align-items: center">
+      <span style="position: absolute; right: -12px; width: 24px; height: 24px; border-radius: 50%; background: #F4F6FB"></span>
+      <span style="flex: 1; margin: 0 22px; border-top: 2px dashed #E4E8F2"></span>
+      <span style="position: absolute; left: -12px; width: 24px; height: 24px; border-radius: 50%; background: #F4F6FB"></span>
+    </div>
+    <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+      <div role="img" aria-label="كود QR للتذكرة" style="display: grid; grid-template-columns: repeat(21, 7px); gap: 0; padding: 10px; background: #FFFFFF; border: 1px solid #E4E8F2; border-radius: 16px">
+        <sc-for list="{{qr}}" as="c" hint-placeholder-count="441"><span style="width: 7px; height: 7px; background: {{c}}"></span></sc-for>
+      </div>
+      <p style="font-size: 12px; color: #4A5478">وريه للمرشد وقت الاستلام</p>
+      <p dir="ltr" style="font-family: Alexandria, sans-serif; font-weight: 800; letter-spacing: 3px; font-size: 18px">SG-[0000]</p>
+    </div>
+  </article>
+
+  <div style="padding: 18px 20px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+    <button type="button" style="border: 1px solid #E4E8F2; background: #FFFFFF; border-radius: 999px; min-height: 50px; font: inherit; font-weight: 700; color: #0E1A44">أضف للتقويم</button>
+    <button type="button" style="border: 1px solid #E4E8F2; background: #FFFFFF; border-radius: 999px; min-height: 50px; font: inherit; font-weight: 700; color: #0E1A44">شارك التذكرة</button>
+  </div>
+
+  <a href="AppCart.dc.html" style="margin: 16px 20px 0; text-decoration: none; color: #0E1A44; display: flex; align-items: center; gap: 12px; background: #E3F6F8; border-radius: 22px; padding: 14px">
+    <span style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; color: #00727C; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-6h14l2 6v4H3zM5 17v2M19 17v2"></path></svg></span>
+    <span style="flex: 1"><strong style="font-size: 14px">كمّل رحلتك</strong><br><span style="font-size: 12px; color: #2E3A63">محتاج ترانسفير من المطار أو عشا بالليل؟</span></span>
+    <span style="font-weight: 700; font-size: 13px; color: #00338D">ضيف ←</span>
+  </a>
+
+  <div style="padding: 18px 20px 0"><a href="AppTrips.dc.html" style="text-decoration: none; background: #823A96; color: #FFFFFF; font-weight: 700; font-size: 16px; min-height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 999px">اعرض حجوزاتي</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":995}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const N = 21, cells = [];
+    const finder = (r, c) => {
+      const inBox = (r0, c0) => r >= r0 && r < r0 + 7 && c >= c0 && c < c0 + 7;
+      for (const [r0, c0] of [[0, 0], [0, N - 7], [N - 7, 0]]) {
+        if (inBox(r0, c0)) { const rr = r - r0, cc = c - c0; return (rr === 0 || rr === 6 || cc === 0 || cc === 6 || (rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4)) ? 1 : 0; }
+      }
+      return -1;
+    };
+    let seed = 7;
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      const f = finder(r, c);
+      seed = (seed * 9301 + 49297) % 233280;
+      const on = f === -1 ? (seed / 233280) > 0.52 : f === 1;
+      cells.push(on ? '#0E1A44' : '#FFFFFF');
+    }
+    return { qr: cells };
+  }
+}
+</script>
+</body>
+</html>
