@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../data/sg_api.dart';
@@ -730,7 +731,7 @@ class _TicketDetailState extends ConsumerState<_TicketDetail> {
   Widget build(BuildContext context) {
     final d = widget.d;
     final isEvent = d.type == 'event';
-    final avail = ref.watch(sgAvailabilityProvider((d.type, d.id, 15))).valueOrNull;
+    final avail = ref.watch(sgAvailabilityProvider((d.type, d.id, 15))).value;
     final dayTickets = sgList(avail?[day == null ? '' : sgDate(day!)]?.raw['ticket_types']);
     final tickets = dayTickets.isNotEmpty ? dayTickets : d.ticketTypes;
     num total = 0;

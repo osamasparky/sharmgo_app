@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -13,9 +13,7 @@ import '../../core/widgets/empty_state_view.dart';
 import '../../core/widgets/saudi_riyal_symbol.dart';
 import '../auth/auth_provider.dart';
 import '../booking/data/payment_gateways_provider.dart';
-import '../booking/data/service_booking_models.dart';
 import '../cart/data/cart_repository.dart';
-import '../orders/data/order_models.dart';
 
 class CartScreen extends ConsumerStatefulWidget {
   const CartScreen({super.key});

@@ -257,7 +257,7 @@ class BookingRepositoryImpl implements BookingRepository {
   BookingRepositoryImpl(this._dio, [this._ref]);
 
   bool get isAuthenticated =>
-      _ref != null ? _ref!.read(authProvider).isAuthenticated : true;
+      _ref != null ? _ref.read(authProvider).isAuthenticated : true;
 
   /// Helper to extract list from diverse Laravel / Bravo CMS response structures
   List<dynamic> _extractList(dynamic data) {

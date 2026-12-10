@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -237,7 +237,7 @@ class SgGuideProfileScreen extends ConsumerWidget {
           ]);
         },
       ),
-      bottomNavigationBar: res.valueOrNull == null
+      bottomNavigationBar: res.value == null
           ? null
           : Builder(builder: (context) {
               final j = res.value!;
@@ -271,7 +271,7 @@ class _VisaState extends ConsumerState<SgVisaScreen> {
   @override
   Widget build(BuildContext context) {
     final res = ref.watch(sgSearchProvider(const SgQuery('visa', {}, 20)));
-    final items = res.valueOrNull?.items ?? const <SgItem>[];
+    final items = res.value?.items ?? const <SgItem>[];
     final chosen = items.where((e) => e.id == sel).firstOrNull ?? items.firstOrNull;
     return Scaffold(
       body: SafeArea(
@@ -468,7 +468,7 @@ class _NoResults extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final pages = types.map((t) => ref.watch(sgSearchProvider(SgQuery(t, {'service_name': term}, 6)))).toList();
     if (pages.any((p) => p.isLoading)) return const SizedBox.shrink();
-    if (pages.any((p) => (p.valueOrNull?.items.length ?? 0) > 0)) return const SizedBox.shrink();
+    if (pages.any((p) => (p.value?.items.length ?? 0) > 0)) return const SizedBox.shrink();
     return SgEmpty(icon: Icons.search_off_rounded, title: trf('مفيش نتايج لـ "{0}"', [term]), message: tr('جرّب كلمة تانية أو اسم منطقة.'));
   }
 }

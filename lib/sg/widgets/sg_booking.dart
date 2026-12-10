@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:go_router/go_router.dart';
 
 import '../data/sg_api.dart';
@@ -78,7 +79,7 @@ class SgDayStrip extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final avail = id > 0 ? ref.watch(sgAvailabilityProvider((type, id, days + 1))).valueOrNull : null;
+    final avail = id > 0 ? ref.watch(sgAvailabilityProvider((type, id, days + 1))).value : null;
     final today = DateTime.now();
     final base = DateTime(today.year, today.month, today.day);
     final list = [for (var i = includeToday ? 0 : 1; i <= days; i++) base.add(Duration(days: i))];
@@ -344,7 +345,7 @@ class SgSummary extends StatelessWidget {
   final String total;
   final String? note;
   final String totalLabel;
-  SgSummary({super.key, required this.lines, required this.total, this.note, this.totalLabel = 'الإجمالي'});
+  const SgSummary({super.key, required this.lines, required this.total, this.note, this.totalLabel = 'الإجمالي'});
 
   @override
   Widget build(BuildContext context) => Container(

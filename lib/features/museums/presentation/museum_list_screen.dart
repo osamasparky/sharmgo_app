@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -396,12 +396,15 @@ class _MuseumListScreenState extends ConsumerState<MuseumListScreen> {
                         (m.locationName?.toLowerCase().contains(q) ?? false);
                     if (!matches) return false;
                   }
-                  if (m.price < _priceRange.start || m.price > _priceRange.end)
+                  if (m.price < _priceRange.start || m.price > _priceRange.end) {
                     return false;
+                  }
                   if (m.rating < _minRating) return false;
                   if (_selectedCity != 'الكل' && _selectedCity != 'All') {
                     if (m.locationName != null &&
-                        !m.locationName!.contains(_selectedCity)) return false;
+                        !m.locationName!.contains(_selectedCity)) {
+                      return false;
+                    }
                   }
                   return true;
                 }).toList();

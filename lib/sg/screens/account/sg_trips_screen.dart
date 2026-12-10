@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -253,7 +253,7 @@ class SgBookingDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final all = ref.watch(sgBookingsProvider).valueOrNull ?? const [];
+    final all = ref.watch(sgBookingsProvider).value ?? const [];
     final b = all.where((e) => e.code == code).firstOrNull;
     return Scaffold(
       body: SafeArea(
@@ -292,7 +292,7 @@ class SgBookingDetailScreen extends ConsumerWidget {
                 ),
                 if (b.type != 'product')
                   Consumer(builder: (_, ref, __) {
-                    final t = ref.watch(sgBookingTicketsProvider(b.id)).valueOrNull ?? const <SgTicket>[];
+                    final t = ref.watch(sgBookingTicketsProvider(b.id)).value ?? const <SgTicket>[];
                     if (t.isEmpty) return const SizedBox.shrink();
                     return Padding(
                       padding: const EdgeInsets.only(top: 18),

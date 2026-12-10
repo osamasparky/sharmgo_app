@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_typography.dart';
 import 'saudi_riyal_symbol.dart';
@@ -95,7 +95,7 @@ class CustomButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
-            color: effectiveBg.withOpacity(0.28),
+            color: effectiveBg.withValues(alpha: 0.28),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -33,7 +33,7 @@ class SgProviderHomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final top = MediaQuery.of(context).padding.top;
     final res = ref.watch(sgAttendanceProvider);
-    final list = res.valueOrNull ?? const <SgAttendance>[];
+    final list = res.value ?? const <SgAttendance>[];
     final today = list.where((a) => a.date != null && sgDate(a.date!) == sgDate(DateTime.now()));
     final todayTotal = today.fold<int>(0, (s, a) => s + a.total);
     final todayIn = today.fold<int>(0, (s, a) => s + a.scanned);

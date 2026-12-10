@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 
 import '../../../../core/errors/failure.dart';
 import '../../../../core/network/api_client.dart';
@@ -62,7 +63,7 @@ class CartNotifier extends StateNotifier<CartStateModel> {
   }
 
   bool get isAuthenticated =>
-      _ref != null ? _ref!.read(authProvider).isAuthenticated : true;
+      _ref != null ? _ref.read(authProvider).isAuthenticated : true;
 
   Future<void> fetchCart({String? couponCode}) async {
     if (!isAuthenticated) return;
@@ -318,7 +319,7 @@ class CartNotifier extends StateNotifier<CartStateModel> {
         } catch (_) {}
       }
       final map = data is Map
-          ? (data as Map).cast<String, dynamic>()
+          ? data.cast<String, dynamic>()
           : <String, dynamic>{};
 
       if (map['status'] == 1 || map['status'] == true) {
@@ -371,7 +372,7 @@ class CartNotifier extends StateNotifier<CartStateModel> {
         } catch (_) {}
       }
       final map = data is Map
-          ? (data as Map).cast<String, dynamic>()
+          ? data.cast<String, dynamic>()
           : <String, dynamic>{};
 
       // Handle gateway unsupported fallback retry
@@ -468,7 +469,7 @@ class CartRepositoryImpl implements CartRepository {
   CartRepositoryImpl(this._dio, [this._ref]);
 
   bool get isAuthenticated =>
-      _ref != null ? _ref!.read(authProvider).isAuthenticated : true;
+      _ref != null ? _ref.read(authProvider).isAuthenticated : true;
 
   @override
   Future<Map<String, dynamic>> getCart({String? couponCode}) async {
@@ -490,7 +491,7 @@ class CartRepositoryImpl implements CartRepository {
         } catch (_) {}
       }
       final map = data is Map
-          ? (data as Map).cast<String, dynamic>()
+          ? data.cast<String, dynamic>()
           : <String, dynamic>{};
       ApiResponseHandler.ensureSuccess(map, 'فشل جلب محتويات السلة');
       return map;
@@ -513,7 +514,7 @@ class CartRepositoryImpl implements CartRepository {
         } catch (_) {}
       }
       final map = data is Map
-          ? (data as Map).cast<String, dynamic>()
+          ? data.cast<String, dynamic>()
           : <String, dynamic>{};
       ApiResponseHandler.ensureSuccess(map, 'فشل تطبيق الكوبون');
       return map;
@@ -537,7 +538,7 @@ class CartRepositoryImpl implements CartRepository {
         } catch (_) {}
       }
       final map = data is Map
-          ? (data as Map).cast<String, dynamic>()
+          ? data.cast<String, dynamic>()
           : <String, dynamic>{};
       ApiResponseHandler.ensureSuccess(map, 'فشل تعديل كمية المنتج');
       return map;
@@ -560,7 +561,7 @@ class CartRepositoryImpl implements CartRepository {
         } catch (_) {}
       }
       final map = data is Map
-          ? (data as Map).cast<String, dynamic>()
+          ? data.cast<String, dynamic>()
           : <String, dynamic>{};
       ApiResponseHandler.ensureSuccess(map, 'فشل حذف العنصر من السلة');
       return map;
@@ -585,7 +586,7 @@ class CartRepositoryImpl implements CartRepository {
         } catch (_) {}
       }
       final map = data is Map
-          ? (data as Map).cast<String, dynamic>()
+          ? data.cast<String, dynamic>()
           : <String, dynamic>{};
 
       // Handle gateway unsupported fallback retry
@@ -664,7 +665,7 @@ class CartRepositoryImpl implements CartRepository {
         } catch (_) {}
       }
       final map = data is Map
-          ? (data as Map).cast<String, dynamic>()
+          ? data.cast<String, dynamic>()
           : <String, dynamic>{};
       ApiResponseHandler.ensureSuccess(map, 'فشل جلب تفاصيل الطلب');
       return map;
@@ -688,7 +689,7 @@ class CartRepositoryImpl implements CartRepository {
         } catch (_) {}
       }
       final map = data is Map
-          ? (data as Map).cast<String, dynamic>()
+          ? data.cast<String, dynamic>()
           : <String, dynamic>{};
       ApiResponseHandler.ensureSuccess(map, 'فشل جلب قائمة الطلبات');
       return map;

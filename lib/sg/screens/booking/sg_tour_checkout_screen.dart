@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/sg_api.dart';
@@ -40,7 +40,7 @@ class _State extends ConsumerState<SgTourCheckoutScreen> {
           data: _body,
         ),
       ),
-      bottomNavigationBar: res.valueOrNull == null ? null : _bar(res.value!),
+      bottomNavigationBar: res.value == null ? null : _bar(res.value!),
     );
   }
 

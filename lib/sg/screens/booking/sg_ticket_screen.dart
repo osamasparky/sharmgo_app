@@ -1,5 +1,5 @@
 import 'package:add_2_calendar/add_2_calendar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
@@ -94,8 +94,8 @@ class SgTicketScreen extends ConsumerWidget {
                         icon: Icons.ios_share_rounded,
                         height: 48,
                         fontSize: 14,
-                        onPressed: () => Share.share(
-                            trf('حجزي على Sharm GO\n{0}\nرقم الطلب: {1}', [items.map((e) => '• ${e.service?.title ?? ''} ${e.start != null ? sgDateShort(e.start!) : ''}').join('\n'), code]))),
+                        onPressed: () => SharePlus.instance.share(ShareParams(
+                            text: trf('حجزي على Sharm GO\n{0}\nرقم الطلب: {1}', [items.map((e) => '• ${e.service?.title ?? ''} ${e.start != null ? sgDateShort(e.start!) : ''}').join('\n'), code])))),
                   ),
                 ]),
                 if (!paidOk && order['can_retry'] == true) ...[
@@ -125,7 +125,7 @@ class SgTicketScreen extends ConsumerWidget {
 
   Widget _ticket(BuildContext context, WidgetRef ref, List<SgCartItem> items, Map<String, dynamic> order) {
     final first = items.firstOrNull;
-    final tickets = ref.watch(sgOrderTicketsProvider(code)).valueOrNull ?? const <SgTicket>[];
+    final tickets = ref.watch(sgOrderTicketsProvider(code)).value ?? const <SgTicket>[];
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,

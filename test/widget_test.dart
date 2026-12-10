@@ -6,10 +6,10 @@ void main() {
   testWidgets('App smoke test', (WidgetTester tester) async {
     await tester.pumpWidget(
       const ProviderScope(
-        child: ModeefApp(),
+        child: SharmGoApp(),
       ),
     );
     await tester.pump(const Duration(milliseconds: 200));
-    expect(find.byType(ModeefApp), findsOneWidget);
+    expect(find.byType(SharmGoApp), findsOneWidget);
   });
 }

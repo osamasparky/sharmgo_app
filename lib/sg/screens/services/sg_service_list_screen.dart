@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -183,7 +183,7 @@ class _SgServiceListScreenState extends ConsumerState<SgServiceListScreen> {
   String get _areaName {
     final id = params['location_id'];
     if (id == null) return tr('شرم');
-    final locs = ref.watch(sgLocationsProvider).valueOrNull ?? const [];
+    final locs = ref.watch(sgLocationsProvider).value ?? const [];
     return locs.where((l) => '${l.id}' == '$id').firstOrNull?.title ?? tr('شرم');
   }
 
@@ -374,7 +374,7 @@ class _SgServiceListScreenState extends ConsumerState<SgServiceListScreen> {
       );
 
   Widget _categoryTiles() {
-    final f = ref.watch(sgFiltersProvider(widget.type)).valueOrNull;
+    final f = ref.watch(sgFiltersProvider(widget.type)).value;
     final cats = sgList(f?['cat_id']);
     if (cats.isEmpty) return const SizedBox(height: 8);
     const moods = [SgMood.lagoon, SgMood.sea, SgMood.desert, SgMood.dawn, SgMood.sunset, SgMood.night];
@@ -425,14 +425,14 @@ class _SgServiceListScreenState extends ConsumerState<SgServiceListScreen> {
   Widget _chips() {
     final chips = <Widget>[];
     if (cfg.locationChips) {
-      final locs = ref.watch(sgLocationsProvider).valueOrNull ?? const [];
+      final locs = ref.watch(sgLocationsProvider).value ?? const [];
       chips.add(SgChip(tr('كل شرم'), active: params['location_id'] == null, onTap: () => _set('location_id', null)));
       for (final l in locs.take(8)) {
         chips.add(SgChip(l.title, active: '${params['location_id']}' == '${l.id}', onTap: () => _set('location_id', l.id)));
       }
     }
     if (cfg.termChips) {
-      final f = ref.watch(sgFiltersProvider(widget.type)).valueOrNull;
+      final f = ref.watch(sgFiltersProvider(widget.type)).value;
       final groups = sgList(f?['terms']);
       for (final g in groups.take(2)) {
         for (final t in sgList(g['terms']).take(5)) {

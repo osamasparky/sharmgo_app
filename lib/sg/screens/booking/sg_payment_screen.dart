@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -59,7 +59,7 @@ class _State extends ConsumerState<SgPaymentScreen> {
 
   /// Keeps the profile's delivery address in sync with what was just used.
   Future<void> _rememberAddress() async {
-    final me = ref.read(sgMeProvider).valueOrNull;
+    final me = ref.read(sgMeProvider).value;
     if (me == null) return;
     if (sgStr(me['address']) == address.text.trim() && sgStr(me['city']) == area.text.trim()) return;
     try {
@@ -156,7 +156,7 @@ class _State extends ConsumerState<SgPaymentScreen> {
   Widget build(BuildContext context) {
     final cartRes = ref.watch(sgCartProvider);
     final gws = ref.watch(sgGatewaysProvider);
-    final cart = cartRes.valueOrNull;
+    final cart = cartRes.value;
     final total = cart == null ? 0 : (cart.subtotal - discount).clamp(0, double.infinity);
     return Scaffold(
       body: SafeArea(

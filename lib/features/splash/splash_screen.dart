@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -131,7 +131,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                                   color: (isDark
                                           ? const Color(0xFF654D71)
                                           : const Color(0xFF8B6FA0))
-                                      .withOpacity(0.25),
+                                      .withValues(alpha: 0.25),
                                   blurRadius: 36,
                                   spreadRadius: 8,
                                 ),

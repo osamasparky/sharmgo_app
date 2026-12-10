@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -95,7 +95,7 @@ class SgOsmMap extends StatelessWidget {
               ),
             ),
         ]),
-        const RichAttributionWidget(attributions: [TextSourceAttribution('OpenStreetMap contributors')]),
+        SimpleAttributionLayer.singleLink(text: '© OpenStreetMap contributors'),
       ],
     );
   }
@@ -305,8 +305,8 @@ class _AreaCounts extends ConsumerWidget {
   const _AreaCounts(this.id);
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = ref.watch(sgAreaCountProvider(('tour', id))).valueOrNull;
-    final h = ref.watch(sgAreaCountProvider(('hotel', id))).valueOrNull;
+    final t = ref.watch(sgAreaCountProvider(('tour', id))).value;
+    final h = ref.watch(sgAreaCountProvider(('hotel', id))).value;
     return Text(trf('{0} تجربة · {1} فندق', [t ?? '…', h ?? '…']), style: SG.body(12, weight: FontWeight.w700, color: SG.purple));
   }
 }
@@ -337,7 +337,7 @@ class _AreaRail extends ConsumerWidget {
   const _AreaRail({required this.type, required this.id});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final p = ref.watch(sgSearchProvider(SgQuery(type, {'location_id': id}, 8))).valueOrNull;
+    final p = ref.watch(sgSearchProvider(SgQuery(type, {'location_id': id}, 8))).value;
     if (p == null || p.items.isEmpty) return const SizedBox.shrink();
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const SizedBox(height: 24),
@@ -372,7 +372,7 @@ class _MapState extends ConsumerState<SgMapScreen> {
             areas: list,
             selected: sel,
             label: (a) {
-              final c = ref.watch(sgAreaCountProvider((widget.type, a.loc.id))).valueOrNull;
+              final c = ref.watch(sgAreaCountProvider((widget.type, a.loc.id))).value;
               return c == null ? a.loc.title : '${a.loc.title} · $c';
             },
             onTap: (a) => setState(() => sel = a.loc.id),

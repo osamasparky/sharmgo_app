@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -341,7 +341,7 @@ class SgFeatureCard extends StatelessWidget {
   final SgMood? mood;
   final String? subtitle;
   final String? cta;
-  SgFeatureCard(
+  const SgFeatureCard(
       {super.key, required this.item, this.sticker = 'اختيار الأسبوع', this.height = 260, this.mood, this.subtitle, this.cta});
 
   @override

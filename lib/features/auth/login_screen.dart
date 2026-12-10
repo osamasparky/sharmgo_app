@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -543,7 +543,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               ),
                               if (_resendCountdown > 0)
                                 Text(
-                                  '${isAr ? 'إعادة الإرسال بعد' : 'Resend in'} ${_resendCountdown} ${isAr ? 'ث' : 's'}',
+                                  '${isAr ? 'إعادة الإرسال بعد' : 'Resend in'} $_resendCountdown ${isAr ? 'ث' : 's'}',
                                   style: GoogleFonts.cairo(
                                     color: textMuted,
                                     fontSize: 11,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -30,7 +30,7 @@ class _State extends ConsumerState<SgFavoritesBody> {
   Widget build(BuildContext context) {
     final authed = ref.watch(sgIsAuthed);
     final res = ref.watch(sgWishlistProvider);
-    final all = res.valueOrNull ?? const <SgItem>[];
+    final all = res.value ?? const <SgItem>[];
     final items = filter.isEmpty ? all : all.where((e) => groups[filter]!.contains(e.type)).toList();
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         SingleChildScrollView(

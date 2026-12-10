@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -476,7 +476,7 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
                                 ),
                                 child: Text(
                                   isAr
-                                      ? 'إعادة الإرسال بعد ${_resendCountdown}ث'
+                                      ? 'إعادة الإرسال بعد $_resendCountdownث'
                                       : 'Resend in ${_resendCountdown}s',
                                   style: GoogleFonts.cairo(
                                     color: textMuted,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -57,7 +57,7 @@ class SgCartScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final authed = ref.watch(sgIsAuthed);
     final res = ref.watch(sgCartProvider);
-    final cart = res.valueOrNull;
+    final cart = res.value;
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -363,7 +363,7 @@ class _GuestItemCard extends ConsumerWidget {
   const _GuestItemCard(this.i);
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final d = ref.watch(sgDetailProvider((i.type, i.id))).valueOrNull;
+    final d = ref.watch(sgDetailProvider((i.type, i.id))).value;
     final meta = <String>[
       if (i.start != null) sgDateShort(i.start!),
       if (i.end != null && i.start != null && sgDate(i.end!) != sgDate(i.start!)) '$sgArrow ${sgDateShort(i.end!)}',

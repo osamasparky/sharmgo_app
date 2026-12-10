@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -61,7 +61,7 @@ class _SgHeroGalleryState extends State<SgHeroGallery> {
               const Spacer(),
               SgIconButton.glass(Icons.ios_share_rounded, tooltip: tr('مشاركة'), onTap: () {
                 final url = '${ApiEndpoints.baseUrlB}/${widget.d.type}/${widget.d.s('slug') ?? widget.d.id}';
-                Share.share('${widget.d.title}\n$url');
+                SharePlus.instance.share(ShareParams(text: '${widget.d.title}\n$url'));
               }),
               const SizedBox(width: 8),
               SgWishButton(type: widget.d.type, id: widget.d.id, initial: widget.d.wishlisted, size: 44),
@@ -273,7 +273,7 @@ class SgIncludes extends StatelessWidget {
 class SgMapTile extends StatelessWidget {
   final SgDetail d;
   final String title;
-  SgMapTile({super.key, required this.d, this.title = 'نقطة التحرك'});
+  const SgMapTile({super.key, required this.d, this.title = 'نقطة التحرك'});
 
   @override
   Widget build(BuildContext context) {
@@ -402,7 +402,7 @@ class SgReviewCard extends StatelessWidget {
 class SgPolicies extends StatelessWidget {
   final List<(String, String)> rows;
   final String title;
-  SgPolicies(this.rows, {super.key, this.title = 'معلومات مهمة'});
+  const SgPolicies(this.rows, {super.key, this.title = 'معلومات مهمة'});
 
   @override
   Widget build(BuildContext context) {
@@ -437,7 +437,7 @@ class SgPolicies extends StatelessWidget {
 class SgRelated extends StatelessWidget {
   final SgDetail d;
   final String title;
-  SgRelated({super.key, required this.d, this.title = 'ممكن يعجبك كمان'});
+  const SgRelated({super.key, required this.d, this.title = 'ممكن يعجبك كمان'});
 
   @override
   Widget build(BuildContext context) {
@@ -464,7 +464,7 @@ class SgDetailPage extends StatelessWidget {
   final String mapTitle;
   final SgMood mood;
   final String? extraMeta;
-  SgDetailPage({
+  const SgDetailPage({
     super.key,
     required this.d,
     required this.bottomBar,

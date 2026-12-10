@@ -110,6 +110,6 @@ final sgGuestCartProvider = NotifierProvider<SgGuestCart, List<SgGuestItem>>(SgG
 
 /// Items shown on the cart badge: the account cart, or the guest cart.
 final sgCartBadgeProvider = Provider<int>((ref) {
-  if (ref.watch(sgIsAuthed)) return ref.watch(sgCartProvider).valueOrNull?.count ?? 0;
+  if (ref.watch(sgIsAuthed)) return ref.watch(sgCartProvider).value?.count ?? 0;
   return ref.watch(sgGuestCartProvider).length;
 });

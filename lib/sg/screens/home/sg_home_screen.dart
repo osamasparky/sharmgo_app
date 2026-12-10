@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -64,7 +64,7 @@ class SgHomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final top = MediaQuery.of(context).padding.top;
     final layout = ref.watch(sgHomeLayoutProvider);
-    final sections = layout.valueOrNull ?? (layout.isLoading ? const <SgSection>[] : sgDefaultSections);
+    final sections = layout.value ?? (layout.isLoading ? const <SgSection>[] : sgDefaultSections);
     final blocks = [for (final s in sections) _section(s)].whereType<Widget>().toList();
     return RefreshIndicator(
       color: SG.purple,
@@ -189,7 +189,7 @@ class _ServicesGrid extends ConsumerWidget {
   const _ServicesGrid(this.s);
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final modules = ref.watch(sgModulesProvider).valueOrNull ?? sgTypeNames.keys.toSet();
+    final modules = ref.watch(sgModulesProvider).value ?? sgTypeNames.keys.toSet();
     // The dashboard can pick which services show; none picked = all.
     bool pick(_Service x) => modules.contains(x.type) && (s.services.isEmpty || s.services.contains(x.type));
     final all = [..._services.where(pick), ..._chips.where(pick)];
@@ -248,7 +248,7 @@ class _Moods extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     String count(SgQuery q) {
-      final v = ref.watch(sgSearchProvider(q)).valueOrNull;
+      final v = ref.watch(sgSearchProvider(q)).value;
       return v == null ? '…' : '${v.total}';
     }
 
@@ -274,7 +274,7 @@ class _Moods extends ConsumerWidget {
         itemCount: moods.length,
         itemBuilder: (_, i) {
           final m = moods[i];
-          final first = ref.watch(sgSearchProvider(m.$4)).valueOrNull?.items.firstOrNull;
+          final first = ref.watch(sgSearchProvider(m.$4)).value?.items.firstOrNull;
           // Card 0 has its big curve bottom-left, card 2 top-right: keep pills away from them.
           final topAlign = i == 2 ? Alignment.centerLeft : AlignmentDirectional.centerStart;
           final bottomAlign = i == 0 ? Alignment.centerRight : AlignmentDirectional.centerStart;
@@ -438,7 +438,7 @@ class _ShopPromo extends ConsumerWidget {
   const _ShopPromo(this.s);
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final stores = ref.watch(sgStoresProvider).valueOrNull ?? const <SgStore>[];
+    final stores = ref.watch(sgStoresProvider).value ?? const <SgStore>[];
     if (stores.isEmpty) return const SizedBox.shrink();
     final images = [for (final x in stores) ...x.images.take(1), for (final x in stores) ...x.images.skip(1)].take(3).toList();
     return Padding(
@@ -488,7 +488,7 @@ class _Spotlight extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final type = s.service ?? 'event';
-    final ev = ref.watch(sgSearchProvider(SgQuery(type, const {}, 3))).valueOrNull;
+    final ev = ref.watch(sgSearchProvider(SgQuery(type, const {}, 3))).value;
     if (ev == null || ev.items.isEmpty) return const SizedBox.shrink();
     final e = ev.items.firstWhere((x) => x.featured, orElse: () => ev.items.first);
     final time = sgStr(e.raw['start_time']);
@@ -533,7 +533,7 @@ class _Guides extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final res = ref.watch(sgGuidesProvider(''));
-    final guides = res.valueOrNull?.items ?? const <SgGuide>[];
+    final guides = res.value?.items ?? const <SgGuide>[];
     if (res.hasValue && guides.isEmpty) return const SizedBox.shrink();
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       SgSectionHeader(s.title('مرشدين بيتكلموا لغتك'), action: tr('الكل'), onAction: () => context.push('/guides')),
@@ -575,7 +575,7 @@ class _Stays extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     String from(String type) {
-      final p = ref.watch(sgSearchProvider(SgQuery(type, const {}, 12))).valueOrNull;
+      final p = ref.watch(sgSearchProvider(SgQuery(type, const {}, 12))).value;
       if (p == null || p.items.isEmpty) return '…';
       final prices = p.items.map((e) => e.finalPrice).whereType<num>().where((x) => x > 0).toList()..sort();
       return prices.isEmpty ? '—' : sgMoney(prices.first);
@@ -583,7 +583,7 @@ class _Stays extends ConsumerWidget {
 
     // A photo from the list itself, so the cards aren't empty gradients.
     String? photo(String type) {
-      final p = ref.watch(sgSearchProvider(SgQuery(type, const {}, 12))).valueOrNull;
+      final p = ref.watch(sgSearchProvider(SgQuery(type, const {}, 12))).value;
       return p?.items.where((e) => e.featured && e.image != null).firstOrNull?.image ?? p?.items.where((e) => e.image != null).firstOrNull?.image;
     }
 
@@ -665,7 +665,7 @@ class _Stores extends ConsumerWidget {
   const _Stores(this.s);
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final stores = ref.watch(sgStoresProvider).valueOrNull ?? const <SgStore>[];
+    final stores = ref.watch(sgStoresProvider).value ?? const <SgStore>[];
     if (stores.isEmpty) return const SizedBox.shrink();
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       SgSectionHeader(s.title('متاجر الهدايا'), subtitle: s.subtitle, action: tr('الكل'), onAction: () => context.push('/store')),

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -89,7 +89,7 @@ class _ShopState extends ConsumerState<SgShopScreen> {
   Widget build(BuildContext context) {
     final top = MediaQuery.of(context).padding.top;
     final stores = ref.watch(sgStoresProvider);
-    final storeList = stores.valueOrNull ?? const <SgStore>[];
+    final storeList = stores.value ?? const <SgStore>[];
     final cats = _categories(storeList);
     final featured = ref.watch(sgSearchProvider(const SgQuery('product', {'is_featured': 1}, 10)));
     final deals = ref.watch(sgSearchProvider(const SgQuery('product', {'on_sale': 1}, 10)));
@@ -147,7 +147,7 @@ class _ShopState extends ConsumerState<SgShopScreen> {
         ),
         if (!browsing) ...[
           const SizedBox(height: 16),
-          _Hero(featured.valueOrNull?.items ?? const []),
+          _Hero(featured.value?.items ?? const []),
           const SizedBox(height: 14),
           const _Perks(),
         ],
@@ -206,7 +206,7 @@ class _ShopState extends ConsumerState<SgShopScreen> {
           ] else if (stores.isLoading)
             const SgLoading(height: 200),
           // Featured
-          if ((featured.valueOrNull?.items ?? const []).isNotEmpty) ...[
+          if ((featured.value?.items ?? const []).isNotEmpty) ...[
             const SizedBox(height: 26),
             SgSectionHeader(tr('مختارات Sharm GO')),
             const SizedBox(height: 12),
@@ -217,7 +217,7 @@ class _ShopState extends ConsumerState<SgShopScreen> {
             ),
           ],
           // Deals
-          if ((deals.valueOrNull?.items ?? const []).isNotEmpty) ...[
+          if ((deals.value?.items ?? const []).isNotEmpty) ...[
             const SizedBox(height: 26),
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 12),
@@ -248,7 +248,7 @@ class _ShopState extends ConsumerState<SgShopScreen> {
           browsing
               ? (q.isNotEmpty ? trf('نتائج "{0}"', [q]) : (cats.where((c) => c.$1 == cat).firstOrNull?.$2 ?? ''))
               : tr('كل المنتجات'),
-          subtitle: grid.valueOrNull == null ? null : trf('{0} منتج', [grid.value!.total]),
+          subtitle: grid.value == null ? null : trf('{0} منتج', [grid.value!.total]),
         ),
         const SizedBox(height: 10),
         SingleChildScrollView(
@@ -518,7 +518,7 @@ class _StoreState extends ConsumerState<SgStoreScreen> {
   @override
   Widget build(BuildContext context) {
     final top = MediaQuery.of(context).padding.top;
-    final store = ref.watch(sgStoresProvider).valueOrNull?.where((s) => s.id == widget.id).firstOrNull;
+    final store = ref.watch(sgStoresProvider).value?.where((s) => s.id == widget.id).firstOrNull;
     final q = SgQuery('product', {'vendor_id': widget.id, if (cat != null) 'cat_id[]': cat}, 60);
     final res = ref.watch(sgSearchProvider(q));
     return ListView(padding: const EdgeInsets.only(bottom: 32), children: [

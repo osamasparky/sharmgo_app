@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -152,32 +152,43 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
     if (_selectedCity != 'الكل' && _selectedCity != 'All') return true;
     if (_minRating > 0.0) return true;
     if (_selectedCategoryIndex == 1 &&
-        (_museumEntryType != 'الكل' || _museumPriceRange.end < 1000))
+        (_museumEntryType != 'الكل' || _museumPriceRange.end < 1000)) {
       return true;
+    }
     if (_selectedCategoryIndex == 2 &&
         (_tourCategoryFilter != 'الكل' ||
             _tourThemeFilter != 'الكل' ||
-            _tourPriceRange.end < 10000)) return true;
+            _tourPriceRange.end < 10000)) {
+      return true;
+    }
     if (_selectedCategoryIndex == 3 &&
         (_eventTypeFilter != 'الكل' ||
             _eventEntryType != 'الكل' ||
-            _eventPriceRange.end < 10000)) return true;
+            _eventPriceRange.end < 10000)) {
+      return true;
+    }
     if (_selectedCategoryIndex == 4 &&
         (_guideOnlyAvailable ||
             _guideFreeConsultation ||
             _guideTourType != 'الكل' ||
             _guideLanguageFilter != 'الكل' ||
-            _guideHourlyRange.end < 2000)) return true;
+            _guideHourlyRange.end < 2000)) {
+      return true;
+    }
     if (_selectedCategoryIndex == 5 &&
         (_carCategoryFilter != 'الكل' ||
             _carPassengerFilter != 'الكل' ||
             _carTransmissionFilter != 'الكل' ||
-            _carPriceRange.end < 10000)) return true;
+            _carPriceRange.end < 10000)) {
+      return true;
+    }
     if (_selectedCategoryIndex == 6 &&
         (_productCategoryFilter != 'الكل' ||
             _productOnlyInStock ||
             _productOnlyOnSale ||
-            _productPriceRange.end < 5000)) return true;
+            _productPriceRange.end < 5000)) {
+      return true;
+    }
     return false;
   }
 
@@ -1071,13 +1082,18 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
       data: (museums) {
         var items = museums.where((m) {
           if (search.isNotEmpty &&
-              !m.title.toLowerCase().contains(search.toLowerCase()))
+              !m.title.toLowerCase().contains(search.toLowerCase())) {
             return false;
+          }
           if (m.price < _museumPriceRange.start ||
-              m.price > _museumPriceRange.end) return false;
+              m.price > _museumPriceRange.end) {
+            return false;
+          }
           if (_selectedCity != 'الكل' && _selectedCity != 'All') {
             if (m.locationName != null &&
-                !m.locationName!.contains(_selectedCity)) return false;
+                !m.locationName!.contains(_selectedCity)) {
+              return false;
+            }
           }
           if (_museumEntryType.contains('مجاني') && m.price > 0) return false;
           if (_museumEntryType.contains('مدفوع') && m.price == 0) return false;
@@ -1170,12 +1186,15 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
       data: (tours) {
         var filtered = tours.where((t) {
           final price = t.salePrice ?? t.price;
-          if (price < _tourPriceRange.start || price > _tourPriceRange.end)
+          if (price < _tourPriceRange.start || price > _tourPriceRange.end) {
             return false;
+          }
           if (t.rating < _minRating) return false;
           if (_selectedCity != 'الكل' && _selectedCity != 'All') {
             if (t.locationName != null &&
-                !t.locationName!.contains(_selectedCity)) return false;
+                !t.locationName!.contains(_selectedCity)) {
+              return false;
+            }
           }
           return true;
         }).toList();
@@ -1246,10 +1265,13 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
       data: (events) {
         var filtered = events.where((e) {
           if (search.isNotEmpty &&
-              !e.title.toLowerCase().contains(search.toLowerCase()))
+              !e.title.toLowerCase().contains(search.toLowerCase())) {
             return false;
+          }
           if (e.priceNum < _eventPriceRange.start ||
-              e.priceNum > _eventPriceRange.end) return false;
+              e.priceNum > _eventPriceRange.end) {
+            return false;
+          }
           if (_selectedCity != 'الكل' && _selectedCity != 'All') {
             if (!e.location.contains(_selectedCity)) return false;
           }
@@ -1324,8 +1346,9 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
       data: (guides) {
         var filtered = guides.where((g) {
           if (search.isNotEmpty &&
-              !g.name.toLowerCase().contains(search.toLowerCase()))
+              !g.name.toLowerCase().contains(search.toLowerCase())) {
             return false;
+          }
           if (g.rating < _minRating) return false;
           return true;
         }).toList();
@@ -1398,10 +1421,12 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
       data: (cars) {
         var filtered = cars.where((c) {
           if (search.isNotEmpty &&
-              !c.title.toLowerCase().contains(search.toLowerCase()))
+              !c.title.toLowerCase().contains(search.toLowerCase())) {
             return false;
-          if (c.price < _carPriceRange.start || c.price > _carPriceRange.end)
+          }
+          if (c.price < _carPriceRange.start || c.price > _carPriceRange.end) {
             return false;
+          }
           return true;
         }).toList();
 
@@ -1461,14 +1486,18 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
       data: (products) {
         var list = products.where((p) {
           if (search.isNotEmpty &&
-              !p.title.toLowerCase().contains(search.toLowerCase()))
+              !p.title.toLowerCase().contains(search.toLowerCase())) {
             return false;
+          }
           if (p.priceNumeric < _productPriceRange.start ||
-              p.priceNumeric > _productPriceRange.end) return false;
+              p.priceNumeric > _productPriceRange.end) {
+            return false;
+          }
           if (_productOnlyInStock && !p.inStock) return false;
           if (_productOnlyOnSale &&
-              (p.discountPercent == null || p.discountPercent!.isEmpty))
+              (p.discountPercent == null || p.discountPercent!.isEmpty)) {
             return false;
+          }
           return true;
         }).toList();
 
@@ -1558,12 +1587,18 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
       museumsAsync.whenData((museums) {
         for (final m in museums) {
           if (search.isNotEmpty &&
-              !m.title.toLowerCase().contains(search.toLowerCase())) continue;
+              !m.title.toLowerCase().contains(search.toLowerCase())) {
+            continue;
+          }
           if (m.price < _globalPriceRange.start ||
-              m.price > _globalPriceRange.end) continue;
+              m.price > _globalPriceRange.end) {
+            continue;
+          }
           if (_selectedCity != 'الكل' && _selectedCity != 'All') {
             if (m.locationName != null &&
-                !m.locationName!.contains(_selectedCity)) continue;
+                !m.locationName!.contains(_selectedCity)) {
+              continue;
+            }
           }
           if (m.rating < _minRating) continue;
 
@@ -1593,12 +1628,17 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
         for (final t in tours) {
           final price = t.salePrice ?? t.price;
           if (search.isNotEmpty &&
-              !t.title.toLowerCase().contains(search.toLowerCase())) continue;
-          if (price < _globalPriceRange.start || price > _globalPriceRange.end)
+              !t.title.toLowerCase().contains(search.toLowerCase())) {
             continue;
+          }
+          if (price < _globalPriceRange.start || price > _globalPriceRange.end) {
+            continue;
+          }
           if (_selectedCity != 'الكل' && _selectedCity != 'All') {
             if (t.locationName != null &&
-                !t.locationName!.contains(_selectedCity)) continue;
+                !t.locationName!.contains(_selectedCity)) {
+              continue;
+            }
           }
           if (t.rating < _minRating) continue;
 
@@ -1622,9 +1662,13 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
       eventsAsync.whenData((events) {
         for (final e in events) {
           if (search.isNotEmpty &&
-              !e.title.toLowerCase().contains(search.toLowerCase())) continue;
+              !e.title.toLowerCase().contains(search.toLowerCase())) {
+            continue;
+          }
           if (e.priceNum < _globalPriceRange.start ||
-              e.priceNum > _globalPriceRange.end) continue;
+              e.priceNum > _globalPriceRange.end) {
+            continue;
+          }
           if (_selectedCity != 'الكل' && _selectedCity != 'All') {
             if (!e.location.contains(_selectedCity)) continue;
           }
@@ -1650,9 +1694,13 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
       productsAsync.whenData((products) {
         for (final p in products) {
           if (search.isNotEmpty &&
-              !p.title.toLowerCase().contains(search.toLowerCase())) continue;
+              !p.title.toLowerCase().contains(search.toLowerCase())) {
+            continue;
+          }
           if (p.priceNumeric < _globalPriceRange.start ||
-              p.priceNumeric > _globalPriceRange.end) continue;
+              p.priceNumeric > _globalPriceRange.end) {
+            continue;
+          }
           if (p.rating < _minRating) continue;
 
           allResults.add(_DiscoveryCombinedItem(
@@ -1677,12 +1725,18 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
       carsAsync.whenData((cars) {
         for (final c in cars) {
           if (search.isNotEmpty &&
-              !c.title.toLowerCase().contains(search.toLowerCase())) continue;
+              !c.title.toLowerCase().contains(search.toLowerCase())) {
+            continue;
+          }
           if (c.price < _globalPriceRange.start ||
-              c.price > _globalPriceRange.end) continue;
+              c.price > _globalPriceRange.end) {
+            continue;
+          }
           if (_selectedCity != 'الكل' && _selectedCity != 'All') {
             if (c.locationName != null &&
-                !c.locationName!.contains(_selectedCity)) continue;
+                !c.locationName!.contains(_selectedCity)) {
+              continue;
+            }
           }
           if (c.rating < _minRating) continue;
 

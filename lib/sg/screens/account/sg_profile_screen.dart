@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -23,7 +23,7 @@ class SgProfileScreen extends ConsumerWidget {
   void _pickCurrency(BuildContext context, WidgetRef ref) {
     final names = {'usd': tr('دولار أمريكي'), 'egp': tr('جنيه مصري'), 'eur': tr('يورو')};
     sgSheet<void>(context, title: tr('العملة'), builder: (ctx) {
-      final list = ref.read(sgCurrenciesProvider).valueOrNull ?? const [SgCurrency.usd];
+      final list = ref.read(sgCurrenciesProvider).value ?? const [SgCurrency.usd];
       final now = ref.read(sgCurrencyProvider).code;
       return ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(20, 0, 20, 24), children: [
         for (final c in list)
@@ -51,12 +51,12 @@ class SgProfileScreen extends ConsumerWidget {
     final top = MediaQuery.of(context).padding.top;
     final auth = ref.watch(authProvider);
     final u = auth.user;
-    final trips = ref.watch(sgBookingsProvider).valueOrNull?.where((b) => b.status != 'draft').length;
-    final favs = ref.watch(sgWishlistProvider).valueOrNull?.length;
+    final trips = ref.watch(sgBookingsProvider).value?.where((b) => b.status != 'draft').length;
+    final favs = ref.watch(sgWishlistProvider).value?.length;
     final isAr = ref.watch(localeProvider).languageCode == 'ar';
     final site = ApiEndpoints.baseUrlB;
     final cur = ref.watch(sgCurrencyProvider);
-    final me = ref.watch(sgMeProvider).valueOrNull;
+    final me = ref.watch(sgMeProvider).value;
 
     Widget group(String title, List<Widget> rows) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Padding(padding: const EdgeInsets.fromLTRB(4, 24, 4, 8), child: Text(title, style: SG.body(13, weight: FontWeight.w700, color: SG.muted))),

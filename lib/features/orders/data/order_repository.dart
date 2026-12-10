@@ -129,7 +129,7 @@ class OrderRepositoryImpl implements OrderRepository {
       }
 
       final map = data is Map
-          ? (data as Map).cast<String, dynamic>()
+          ? data.cast<String, dynamic>()
           : <String, dynamic>{};
       ApiResponseHandler.ensureSuccess(map, 'فشل جلب تفاصيل الطلب');
       final detail = OrderDetailModel.fromJson(map);
@@ -175,7 +175,7 @@ class OrderRepositoryImpl implements OrderRepository {
       }
 
       final map = data is Map
-          ? (data as Map).cast<String, dynamic>()
+          ? data.cast<String, dynamic>()
           : <String, dynamic>{};
       ApiResponseHandler.ensureSuccess(map, 'فشل إلغاء الطلب');
 
@@ -220,7 +220,7 @@ class OrderRepositoryImpl implements OrderRepository {
       }
 
       final map = data is Map
-          ? (data as Map).cast<String, dynamic>()
+          ? data.cast<String, dynamic>()
           : <String, dynamic>{};
       ApiResponseHandler.ensureSuccess(map, 'فشل إعادة الطلب');
       return map;

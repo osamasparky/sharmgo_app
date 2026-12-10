@@ -233,7 +233,7 @@ class CarModel {
       for (int i = 0; i < list.length; i++) {
         final item = list[i];
         if (item is Map) {
-          extras.add(CarExtraPrice.fromJson(i, (item as Map).cast<String, dynamic>()));
+          extras.add(CarExtraPrice.fromJson(i, item.cast<String, dynamic>()));
         }
       }
     } else if (json['extra_price'] is Map) {
@@ -243,7 +243,7 @@ class CarModel {
         if (val is Map) {
           final parsedIndex = int.tryParse(key.toString()) ?? fallbackIndex;
           extras.add(CarExtraPrice.fromJson(
-              parsedIndex, (val as Map).cast<String, dynamic>()));
+              parsedIndex, val.cast<String, dynamic>()));
         }
         fallbackIndex++;
       });
@@ -254,14 +254,14 @@ class CarModel {
       final list = json['booking_fee'] as List;
       for (final item in list) {
         if (item is Map) {
-          fees.add(CarBookingFee.fromJson((item as Map).cast<String, dynamic>()));
+          fees.add(CarBookingFee.fromJson(item.cast<String, dynamic>()));
         }
       }
     } else if (json['booking_fee'] is Map) {
       final map = json['booking_fee'] as Map;
       for (final item in map.values) {
         if (item is Map) {
-          fees.add(CarBookingFee.fromJson((item as Map).cast<String, dynamic>()));
+          fees.add(CarBookingFee.fromJson(item.cast<String, dynamic>()));
         }
       }
     }
@@ -270,14 +270,14 @@ class CarModel {
     if (json['trip_routes'] is List) {
       for (final item in (json['trip_routes'] as List)) {
         if (item is Map) {
-          routes.add((item as Map).cast<String, dynamic>());
+          routes.add(item.cast<String, dynamic>());
         }
       }
     } else if (json['trip_routes'] is Map) {
       final map = json['trip_routes'] as Map;
       for (final item in map.values) {
         if (item is Map) {
-          routes.add((item as Map).cast<String, dynamic>());
+          routes.add(item.cast<String, dynamic>());
         }
       }
     }

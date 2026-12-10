@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modeef/core/network/api_endpoints.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -31,8 +31,9 @@ class ShareHelper {
       final buffer = StringBuffer();
       buffer.writeln('✨ $title');
       if (category.isNotEmpty) buffer.writeln('🏷️ التصنيف: $category');
-      if (location != null && location.isNotEmpty)
+      if (location != null && location.isNotEmpty) {
         buffer.writeln('📍 الموقع: $location');
+      }
       if (price != null && price.isNotEmpty) buffer.writeln('💰 السعر: $price');
       buffer.writeln();
       buffer.writeln('🔗 تفاصيل التجربة والحجز:');
@@ -54,12 +55,11 @@ class ShareHelper {
         } catch (_) {}
       }
 
-      // ignore: deprecated_member_use
-      await Share.share(
-        buffer.toString(),
+      await SharePlus.instance.share(ShareParams(
+        text: buffer.toString(),
         subject: title,
         sharePositionOrigin: origin,
-      );
+      ));
     } catch (e, stack) {
       debugPrint('ShareHelper error: $e\n$stack');
     }

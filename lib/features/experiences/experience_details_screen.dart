@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:go_router/go_router.dart';
@@ -96,7 +96,7 @@ class _ExperienceDetailsScreenState
                     leading: Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: CircleAvatar(
-                        backgroundColor: Colors.black.withOpacity(0.55),
+                        backgroundColor: Colors.black.withValues(alpha: 0.55),
                         child: IconButton(
                           icon: Icon(
                             isAr ? Icons.arrow_back_ios_new_rounded : Icons.arrow_back_rounded,
@@ -120,7 +120,7 @@ class _ExperienceDetailsScreenState
                         padding: const EdgeInsets.symmetric(
                             vertical: 8.0, horizontal: 4.0),
                         child: CircleAvatar(
-                          backgroundColor: Colors.black.withOpacity(0.55),
+                          backgroundColor: Colors.black.withValues(alpha: 0.55),
                           child: IconButton(
                             icon: const Icon(Icons.share_outlined,
                                 color: Colors.white, size: 20),
@@ -141,7 +141,7 @@ class _ExperienceDetailsScreenState
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: CircleAvatar(
-                          backgroundColor: Colors.black.withOpacity(0.55),
+                          backgroundColor: Colors.black.withValues(alpha: 0.55),
                           child: IconButton(
                             icon: Icon(
                               ref
@@ -235,9 +235,9 @@ class _ExperienceDetailsScreenState
                                 begin: Alignment.topCenter,
                                 end: Alignment.bottomCenter,
                                 colors: [
-                                  Colors.black.withOpacity(0.6),
+                                  Colors.black.withValues(alpha: 0.6),
                                   Colors.transparent,
-                                  bg.withOpacity(0.95),
+                                  bg.withValues(alpha: 0.95),
                                   bg,
                                 ],
                                 stops: const [0.0, 0.4, 0.85, 1.0],
@@ -263,7 +263,7 @@ class _ExperienceDetailsScreenState
                                   decoration: BoxDecoration(
                                     color: isAct
                                         ? Colors.white
-                                        : Colors.white.withOpacity(0.4),
+                                        : Colors.white.withValues(alpha: 0.4),
                                     borderRadius: BorderRadius.circular(3),
                                   ),
                                 );
@@ -627,7 +627,7 @@ class _ExperienceDetailsScreenState
                     border: Border(top: BorderSide(color: cardBorder)),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
+                        color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
                         blurRadius: 10,
                         offset: const Offset(0, -4),
                       ),
@@ -932,12 +932,14 @@ class _ExperienceDetailsScreenState
     if (!isAr) return text;
     final clean = HtmlUtils.stripHtml(text).trim();
     final lower = clean.toLowerCase();
-    if (lower.contains('additional'))
+    if (lower.contains('additional')) {
       return 'الخدمات الإضافية والمشتريات الخاصة';
+    }
     if (lower.contains('insurance')) return 'تأمين السفر الإضافي';
     if (lower.contains('drink')) return 'المشروبات الخاصة خارج الباقة المحددة';
-    if (lower.contains('ticket'))
+    if (lower.contains('ticket')) {
       return 'التذاكر غير المذكورة في برنامج الجولة';
+    }
     return clean;
   }
 
@@ -1155,10 +1157,10 @@ class _ExperienceDetailsScreenState
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 5),
                       decoration: BoxDecoration(
-                        color: AppColors.accentGold.withOpacity(0.1),
+                        color: AppColors.accentGold.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                            color: AppColors.accentGold.withOpacity(0.3)),
+                            color: AppColors.accentGold.withValues(alpha: 0.3)),
                       ),
                       child: Text(
                         tag,
@@ -1307,7 +1309,7 @@ class _ExperienceDetailsScreenState
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: AppColors.accentGold.withOpacity(0.15),
+                        color: AppColors.accentGold.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
@@ -1498,7 +1500,7 @@ class _ExperienceDetailsScreenState
                       Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: AppColors.accentGold.withOpacity(0.12),
+                          color: AppColors.accentGold.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: const Icon(Icons.confirmation_number_outlined,
@@ -1573,7 +1575,7 @@ class _ExperienceDetailsScreenState
                       Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: AppColors.primaryMauve.withOpacity(0.12),
+                          color: AppColors.primaryMauve.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: const Icon(Icons.stars_rounded,
@@ -1663,7 +1665,7 @@ class _ExperienceDetailsScreenState
             border: Border.all(color: cardBorder),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(isDark ? 0.25 : 0.04),
+                color: Colors.black.withValues(alpha: isDark ? 0.25 : 0.04),
                 blurRadius: 12,
                 offset: const Offset(0, 4),
               ),
@@ -1716,7 +1718,7 @@ class _ExperienceDetailsScreenState
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8, vertical: 3),
                               decoration: BoxDecoration(
-                                color: AppColors.success.withOpacity(0.15),
+                                color: AppColors.success.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Row(
@@ -2382,7 +2384,7 @@ class _ExperienceDetailsScreenState
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: AppColors.accentGold.withOpacity(0.15),
+                  color: AppColors.accentGold.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
@@ -2503,7 +2505,7 @@ class _ExperienceDetailsScreenState
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: AppColors.accentGold.withOpacity(0.12),
+                    color: AppColors.accentGold.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(it['icon'] as IconData,
@@ -2550,7 +2552,7 @@ class _ExperienceDetailsScreenState
           width: 32,
           height: 32,
           decoration: BoxDecoration(
-            color: AppColors.accentGold.withOpacity(0.15),
+            color: AppColors.accentGold.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Icon(icon, size: 18, color: AppColors.accentGold),
@@ -2629,7 +2631,7 @@ class _ExperienceDetailsScreenState
             child: LinearProgressIndicator(
               value: percent,
               minHeight: 6,
-              backgroundColor: textMuted.withOpacity(0.15),
+              backgroundColor: textMuted.withValues(alpha: 0.15),
               valueColor:
                   const AlwaysStoppedAnimation<Color>(AppColors.accentGold),
             ),
@@ -2718,7 +2720,7 @@ class _ExperienceDetailsScreenState
             style: GoogleFonts.cairo(
               fontSize: 13,
               height: 1.6,
-              color: textPrimary.withOpacity(0.9),
+              color: textPrimary.withValues(alpha: 0.9),
             ),
           ),
         ],
@@ -2735,10 +2737,10 @@ class _ExperienceDetailsScreenState
         decoration: BoxDecoration(
           color: cardBg,
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: AppColors.accentGold.withOpacity(0.4)),
+          border: Border.all(color: AppColors.accentGold.withValues(alpha: 0.4)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
+              color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -2749,7 +2751,7 @@ class _ExperienceDetailsScreenState
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: AppColors.accentGold.withOpacity(0.15),
+                color: AppColors.accentGold.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: const Icon(Icons.directions_outlined,
@@ -2810,14 +2812,14 @@ class _ExperienceDetailsScreenState
         decoration: BoxDecoration(
           color: cardBg,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.accentGold.withOpacity(0.35)),
+          border: Border.all(color: AppColors.accentGold.withValues(alpha: 0.35)),
         ),
         child: Row(
           children: [
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: AppColors.accentGold.withOpacity(0.12),
+                color: AppColors.accentGold.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(icon, color: AppColors.accentGold, size: 22),
@@ -3124,8 +3126,7 @@ class _ReviewItem {
     required this.date,
     required this.rating,
     required this.comment,
-    this.avatar,
-  });
+  }) : avatar = null;
 }
 
 final List<_ReviewItem> _sampleReviews = const [

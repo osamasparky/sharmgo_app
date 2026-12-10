@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -204,7 +204,7 @@ class _FlightCardState extends ConsumerState<_FlightCard> {
     final a = DateTime.tryParse(sgStr(r['departure_time']) ?? ''), b = DateTime.tryParse(sgStr(r['arrival_time']) ?? '');
     final dur = a != null && b != null ? b.difference(a) : null;
     String code(Map<String, dynamic> m) => sgStr(m['code']) ?? (sgStr(m['name']) ?? '').split(' ').first;
-    final detail = widget.open ? ref.watch(sgDetailProvider(('flight', i.id))).valueOrNull : null;
+    final detail = widget.open ? ref.watch(sgDetailProvider(('flight', i.id))).value : null;
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(border: Border.all(color: widget.open ? SG.purple : SG.line), borderRadius: BorderRadius.circular(22)),
@@ -377,7 +377,7 @@ class _CarsState extends ConsumerState<SgCarsScreen> {
   @override
   Widget build(BuildContext context) {
     final res = ref.watch(sgCarsWithRoutesProvider);
-    final all = res.valueOrNull ?? const [];
+    final all = res.value ?? const [];
     final routes = [for (final c in all) ...c.$2];
     final froms = {for (final r in routes) sgStr(r['from']) ?? ''}..remove('');
     final f = from ?? froms.firstOrNull;

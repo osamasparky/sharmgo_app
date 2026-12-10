@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../core/network/api_endpoints.dart';
@@ -69,7 +70,7 @@ class WishlistRepositoryImpl implements WishlistRepository {
   WishlistRepositoryImpl(this._dio, [this._ref]);
 
   bool get isAuthenticated =>
-      _ref != null ? _ref!.read(authProvider).isAuthenticated : true;
+      _ref != null ? _ref.read(authProvider).isAuthenticated : true;
 
   @override
   Future<List<WishlistItemModel>> getWishlist() async {
@@ -181,13 +182,13 @@ class WishlistNotifier extends StateNotifier<WishlistState> {
   final Ref? _ref;
 
   WishlistNotifier(this._repo, [this._ref]) : super(const WishlistState()) {
-    if (_ref != null && _ref!.read(authProvider).isAuthenticated) {
+    if (_ref != null && _ref.read(authProvider).isAuthenticated) {
       loadWishlist();
     }
   }
 
   Future<void> loadWishlist() async {
-    if (_ref != null && !_ref!.read(authProvider).isAuthenticated) {
+    if (_ref != null && !_ref.read(authProvider).isAuthenticated) {
       return;
     }
     state = state.copyWith(isLoading: true);
@@ -244,6 +245,9 @@ class WishlistNotifier extends StateNotifier<WishlistState> {
       _repo.removeFromWishlist(item.objectModel, targetId).ignore();
     }
   }
+
+  /// Signed out: forget the cached list.
+  void clear() => state = const WishlistState();
 }
 
 final wishlistProvider = StateNotifierProvider<WishlistNotifier, WishlistState>((ref) {
@@ -253,7 +257,7 @@ final wishlistProvider = StateNotifierProvider<WishlistNotifier, WishlistState>(
     if (previous?.isAuthenticated != true && next.isAuthenticated) {
       notifier.loadWishlist();
     } else if (previous?.isAuthenticated == true && !next.isAuthenticated) {
-      notifier.state = const WishlistState();
+      notifier.clear();
     }
   });
 

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/network/api_endpoints.dart';
@@ -70,6 +71,6 @@ class SgCurrencyCodeNotifier extends StateNotifier<String> {
 /// The selected currency, resolved against the site's list (falls back to USD).
 final sgCurrencyProvider = Provider<SgCurrency>((ref) {
   final code = ref.watch(sgCurrencyCodeProvider);
-  final list = ref.watch(sgCurrenciesProvider).valueOrNull ?? const [SgCurrency.usd];
+  final list = ref.watch(sgCurrenciesProvider).value ?? const [SgCurrency.usd];
   return list.firstWhere((c) => c.code == code, orElse: () => SgCurrency.usd);
 });

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -11,7 +11,6 @@ import '../../../core/localization/locale_provider.dart';
 import '../../../core/widgets/saudi_riyal_symbol.dart';
 import '../../auth/auth_provider.dart';
 import '../../cart/data/cart_repository.dart';
-import '../data/order_models.dart';
 import '../data/order_repository.dart';
 
 class OrderDetailScreen extends ConsumerStatefulWidget {
