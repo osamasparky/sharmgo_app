@@ -58,6 +58,8 @@ class SgCartScreen extends ConsumerWidget {
     final authed = ref.watch(sgIsAuthed);
     final res = ref.watch(sgCartProvider);
     final cart = res.value;
+    // Only services the dashboard has switched on.
+    final modules = ref.watch(sgModulesProvider).value ?? sgTypeNames.keys.toSet();
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -89,7 +91,7 @@ class SgCartScreen extends ConsumerWidget {
             else if (res.hasError)
               SgError(error: res.error, onRetry: () => ref.invalidate(sgCartProvider))
             else ...[
-              _steps(context, cart!),
+              _steps(context, cart!, modules),
               if (cart.items.isEmpty)
                 SgEmpty(
                   icon: Icons.luggage_rounded,
@@ -103,7 +105,7 @@ class SgCartScreen extends ConsumerWidget {
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
                   child: Column(children: [for (final i in cart.items) _ItemCard(i)]),
                 ),
-                _missingVisa(context, cart),
+                _suggest(context, cart, modules),
                 _totals(cart),
               ],
             ],
@@ -179,15 +181,16 @@ class SgCartScreen extends ConsumerWidget {
     return ' · ${sgDateShort(d.first)}${d.length > 1 ? ' – ${sgDateShort(d.last)}' : ''}';
   }
 
-  Widget _steps(BuildContext context, SgCart cart) {
+  Widget _steps(BuildContext context, SgCart cart, Set<String> modules) {
     final have = cart.items.map((e) => e.type == 'space' ? 'hotel' : e.type).toSet();
+    final steps = sgTripSteps.where((s) => modules.contains(s.$1)).toList();
     return SizedBox(
       height: 92,
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
         children: [
-          for (final s in sgTripSteps)
+          for (final s in steps)
             Padding(
               padding: const EdgeInsetsDirectional.only(end: 10),
               child: GestureDetector(
@@ -214,8 +217,20 @@ class SgCartScreen extends ConsumerWidget {
     );
   }
 
-  Widget _missingVisa(BuildContext context, SgCart cart) {
-    if (cart.items.any((e) => e.type == 'visa')) return const SizedBox.shrink();
+  /// "Missing something?" card: the first switched-on service not yet in the cart.
+  static List<(String, String, String, String)> get _suggestions => [
+        ('visa', tr('ناقصك التأشيرة؟'), tr('لو جنسيتك محتاجة، قدّم من هنا في دقايق.'), '/visa'),
+        ('car', tr('ناقصك ترانسفير؟'), tr('عربية تستناك في المطار وتوصلك لحد الفندق.'), '/cars'),
+        ('hotel', tr('ناقصك إقامة؟'), tr('اختار فندقك وضيفه لنفس الرحلة.'), '/hotels'),
+        ('tour', tr('ناقصك رحلة؟'), tr('سنوركل، سفاري، وأكتر في شرم.'), '/tours'),
+        ('boat', tr('ناقصك مركب؟'), tr('يوم في البحر بمركب خاص ليك ولصحابك.'), '/boats'),
+        ('event', tr('ناقصك فعالية؟'), tr('حفلات وعروض في الأيام اللي انت فيها.'), '/events'),
+      ];
+
+  Widget _suggest(BuildContext context, SgCart cart, Set<String> modules) {
+    final have = cart.items.map((e) => e.type == 'space' ? 'hotel' : e.type).toSet();
+    final s = _suggestions.where((x) => modules.contains(x.$1) && !have.contains(x.$1)).firstOrNull;
+    if (s == null) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
       child: Container(
@@ -228,11 +243,11 @@ class SgCartScreen extends ConsumerWidget {
         child: Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(tr('ناقصك التأشيرة؟'), style: SG.body(15, weight: FontWeight.w700)),
-              Text(tr('لو جنسيتك محتاجة، قدّم من هنا في دقايق.'), style: SG.body(13, color: SG.text2)),
+              Text(s.$2, style: SG.body(15, weight: FontWeight.w700)),
+              Text(s.$3, style: SG.body(13, color: SG.text2)),
             ]),
           ),
-          SgButton(tr('ضيف +'), kind: SgButtonKind.teal, expand: false, height: 42, fontSize: 14, onPressed: () => context.push('/visa')),
+          SgButton(tr('ضيف +'), kind: SgButtonKind.teal, expand: false, height: 42, fontSize: 14, onPressed: () => context.push(s.$4)),
         ]),
       ),
     );
